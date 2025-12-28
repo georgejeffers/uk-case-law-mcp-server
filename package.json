@@ -1,0 +1,38 @@
+{
+  "name": "uk-case-law-mcp",
+  "version": "1.0.0",
+  "description": "Model Context Protocol (MCP) server for searching UK case law via The National Archives API",
+  "module": "src/server.ts",
+  "main": "src/server.ts",
+  "type": "module",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "author": "George Jefferson",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/georgejeffers/uk-case-law-mcp-server"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "legal",
+    "case-law",
+    "uk-law",
+    "national-archives"
+  ],
+  "scripts": {
+    "start": "bun run src/server.ts",
+    "dev": "bun --watch run src/server.ts",
+    "test": "bun run src/test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.1",
+    "fast-xml-parser": "^5.3.3",
+    "zod": "^4.2.1"
+  }
+}
