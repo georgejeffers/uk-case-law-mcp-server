@@ -1,3 +1,5 @@
+[![MseeP.ai Security Assessment Badge](https://mseep.net/pr/georgejeffers-uk-case-law-mcp-server-badge.png)](https://mseep.ai/app/georgejeffers-uk-case-law-mcp-server)
+
 # UK Case Law MCP Server
 
 A [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that provides Claude with tools to search and retrieve UK case law from [The National Archives](https://caselaw.nationalarchives.gov.uk/).
