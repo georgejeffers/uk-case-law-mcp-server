@@ -434,9 +434,15 @@ function extractParagraphs(node: any, paragraphs: CaseParagraph[], depth = 0): v
     }
   }
 
-  // Recurse into child nodes
+  // Recurse into child nodes. Skip embedded/quoted structures (e.g. legislation quoted
+  // verbatim inside a paragraph, wrapped in <block name="embeddedStructure">) - their text
+  // is already captured as part of the containing paragraph via extractText() above.
+  // Descending further would re-harvest their independent internal numbering (e.g. "(1)",
+  // "(a)") as if it were more top-level judgment paragraphs, producing duplicate/colliding
+  // paragraph numbers.
   for (const key of Object.keys(node)) {
     if (key.startsWith('@_') || key === '#text') continue;
+    if (key === 'embeddedStructure' || key === 'quotedStructure') continue;
     extractParagraphs(node[key], paragraphs, depth + 1);
   }
 }
