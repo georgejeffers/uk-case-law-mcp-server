@@ -293,6 +293,13 @@ export async function getTnaCaseContent(uri: string): Promise<{
 // - uk: https://caselaw.nationalarchives.gov.uk/akn
 // ============================================================================
 
+// TNA's proprietary metadata only ever provides a court code (e.g. "EWHC-Chancery-IntellectualProperty",
+// "EWCA-Civil", "UKUT-AAC") — a separate human-readable name is not part of the API. Humanize the code
+// instead of hardcoding a lookup table that would need updating every time TNA adds a tribunal chamber.
+function humanizeCourtCode(code: string): string {
+  return code.replace(/-/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
+}
+
 function parseLegalDocML(xml: string, uri: string): {
   metadata: CaseMetadata;
   paragraphs: CaseParagraph[];
@@ -340,6 +347,7 @@ function parseLegalDocML(xml: string, uri: string): {
   let courtName = 'Unknown Court';
   if (proprietary.court) {
     court = proprietary.court;
+    courtName = humanizeCourtCode(proprietary.court);
   }
   if (proprietary.courtName) {
     courtName = proprietary.courtName;
