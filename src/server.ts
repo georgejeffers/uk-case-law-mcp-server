@@ -19,6 +19,8 @@ import { getCaseByUri, getCaseByCitation } from './cases.js';
 import { formatSearchResults, formatCaseContent } from './formatters.js';
 import type { SearchParams } from './search.js';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 // ============================================================================
 // SERVER INITIALIZATION
 // ============================================================================
@@ -87,14 +89,14 @@ Examples:
     year_from: z.number()
       .int()
       .min(1800)
-      .max(2025)
+      .max(CURRENT_YEAR)
       .optional()
       .describe('Earliest decision year'),
 
     year_to: z.number()
       .int()
       .min(1800)
-      .max(2025)
+      .max(CURRENT_YEAR)
       .optional()
       .describe('Latest decision year'),
 
