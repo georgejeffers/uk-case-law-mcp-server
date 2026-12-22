@@ -222,7 +222,7 @@ function render(block: Block, url: string): string {
 
 interface Part { text: string; block: Block; start: number; judge: string | null }
 
-const NO_JUDGE = 'The document does not make clear which judge wrote this';
+const NO_JUDGE = 'The document does not make clear which judge this is, or whether it is a judge';
 
 /** Renders blocks, noting wherever the judge or the attached document changes. */
 function layOut(blocks: Block[], url: string, judgment: Judgment): Part[] {

@@ -96,7 +96,7 @@ test('headings that name the judges in the case are recognised in the forms cour
   for (const name of [
     'Dame Victoria Sharp P:', 'Sir Geoffrey Vos C:', 'Sir Terence Etherton MR and Lord Justice Bean:', 'Lord Burnett of Maldon CJ:',
     'Lord Justice Lewison and Lady Justice Asplin:', 'Lewison LJ:', 'MRS JUSTICE O’FARRELL:', 'The Chancellor:', 'The Master of the Rolls:',
-    'Lady Justice Asplin (dissenting):', 'Lord Justice Bean (with whom Lord Justice Lewison agrees):',
+    'Sir Geoffrey Vos, The Chancellor of the High Court:', 'Lady Justice Asplin (dissenting):', 'Lord Justice Bean (with whom Lord Justice Lewison agrees):',
   ]) {
     assert.equal(judgeAfter(name), name);
   }
@@ -106,6 +106,21 @@ test('headings that name the judges in the case are recognised in the forms cour
 test('a name that is not one of the judges ends the attribution instead of taking it over', () => {
   for (const name of ['Mr Smith:', 'Mr Justice Lower:', 'Lord Justice Unknown:', 'Lady Justice Asplin and Mr Smith:', 'Sarah Jones:', 'Mr Justice Davis:']) {
     assert.equal(judgeAfter(name), null, name);
+  }
+});
+
+test('the source marking a line as an author does not make it a judge', () => {
+  const marked = text => judgmentOf(
+    `${heading('Lord Justice Davis:')}${paragraph(1, 'First.')}<level class="author"><content><p>${text}</p></content></level>${paragraph(2, 'Second.')}`, coram)
+    .blocks.find(block => block.number === '2').judge;
+  assert.equal(marked('Lord Dunedin said:'), null);
+  assert.equal(marked('Lord Dunedin:'), null);
+  assert.equal(marked('lady justice asplin (dissenting):'), 'lady justice asplin (dissenting):');
+});
+
+test('sentences and topic headings that mention a judge or a title do not end the attribution', () => {
+  for (const text of ['Costs Issues', 'By his terminology, Lord Justice Bean squarely confronts the paradox.', 'As Lord Justice Bean points out, the authorities agree.']) {
+    assert.equal(judgeAfter(text), 'Lord Justice Davis:', text);
   }
 });
 
@@ -123,7 +138,7 @@ test('attribution in a real judgment follows each judge', () => {
 
 test('a passage whose judge is unclear says so when other parts are attributed', () => {
   const judgment = judgmentOf(heading('Lord Justice Davis:') + paragraph(1, 'First.') + heading('Mr Smith:') + paragraph(2, 'Second.'), coram);
-  assert.match(read(judgment, { paragraphs: '2' }), /does not make clear which judge wrote this/);
+  assert.match(read(judgment, { paragraphs: '2' }), /does not make clear which judge this is/);
 });
 
 test('annexes are included, labelled and searchable, and their numbers are not the judgment\'s', () => {

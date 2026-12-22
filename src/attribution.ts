@@ -1,8 +1,8 @@
 // Works out which judge wrote each part of a judgment.
 //
-// A wrong attribution is worse than none. A heading only counts as a judge's if the
-// document marks it as one, or if everyone it names is in the document's own list of
-// judges. Any other heading that reads like a name ends the attribution.
+// A wrong attribution is worse than none. A heading only counts as a judge's if
+// everyone it names is in the document's own list of judges. Any other heading that
+// reads like a name ends the attribution.
 
 import type { Block } from './judgment.js';
 
@@ -14,6 +14,7 @@ export interface Coram { people: Person[]; offices: Set<string> }
 const TITLES = new Set(['the', 'rt', 'right', 'hon', 'honourable', 'honorable', 'lord', 'lady', 'baroness', 'chief', 'senior', 'president', 'justice',
   'mr', 'mrs', 'ms', 'miss', 'dr', 'professor', 'sir', 'dame', 'his', 'her', 'honour', 'judge', 'hhj', 'master', 'recorder', 'deputy', 'district',
   'circuit', 'upper', 'first-tier', 'tribunal', 'employment', 'costs', 'registrar', 'icc', 'insolvency']);
+const PERSONAL = new Set(['mr', 'mrs', 'ms', 'miss', 'dr', 'professor']);
 const OFFICE_LETTERS: Record<string, string> = { mr: 'mr', p: 'p', c: 'c', cj: 'cj', lcj: 'cj', vp: 'vp' };
 const RANK_LETTERS: Record<string, Rank> = { lj: 'lord justice', ljj: 'lord justice', j: 'justice', jj: 'justice' };
 const OTHER_LETTERS = new Set(['jsc', 'scj', 'dpsc', 'psc', 'pjsc', 'kc', 'qc', 'dbe', 'cbe', 'obe', 'mbe', 'kbe', 'gbe']);
@@ -25,7 +26,13 @@ const OFFICE_PHRASES: [RegExp, string][] = [
   [/\bchief justice\b/i, 'cj'],
 ];
 
+// What can follow an office: "Chancellor of the High Court", "President of the King's Bench Division".
+const OFFICE_WORDS = new Set(['of', 'and', 'high', 'court', 'courts', 'appeal', 'division', 'family', "king's", "queen's", "kings'", "queens'",
+  'bench', 'protection', 'england', 'wales', 'civil', 'criminal']);
+
 const words = (text: string): string[] => text.replace(/[.,:;()[\]]/g, ' ').split(/\s+/).filter(Boolean);
+
+const capitalise = (text: string): string => text.replace(/(?<![\p{L}’'])\p{Ll}/gu, letter => letter.toUpperCase());
 
 function rankOf(titles: string[]): Rank {
   const has = (...options: string[]) => options.some(option => titles.includes(option));
@@ -38,7 +45,7 @@ function rankOf(titles: string[]): Rank {
 /** Parses text that is nothing but one name. Returns null if there is anything else in it. */
 function parsePerson(text: string): Person | null {
   for (const [phrase, office] of OFFICE_PHRASES) {
-    if (words(text.replace(phrase, '')).every(word => TITLES.has(word.toLowerCase()) || word === 'of')) {
+    if (words(text.replace(phrase, '')).every(word => TITLES.has(word.toLowerCase()) || OFFICE_WORDS.has(word.toLowerCase().replace(/’/g, "'")))) {
       if (phrase.test(text)) return { rank: 'none', surname: '', office };
     }
   }
@@ -58,11 +65,11 @@ function parsePerson(text: string): Person | null {
     rest.pop();
   }
 
-  const place = rest.findIndex(word => word === 'of' || word === 'OF');
+  const place = rest.findIndex(word => /^of$/i.test(word));
   const names = place >= 0 ? rest.slice(0, place) : rest;
   const isName = (word: string) => /^\p{Lu}[\p{L}’'-]*$/u.test(word) && !/[’']s$/i.test(word);
   if (names.length === 0 || names.length > 4 || ![...names, ...rest.slice(place >= 0 ? place + 1 : rest.length)].every(isName)) return null;
-  if (rank === 'none' && office === null && titles.every(title => title === 'the')) return null;
+  if (rank === 'none' && office === null && !titles.some(title => PERSONAL.has(title))) return null;
   return { rank, surname: names.at(-1)!.toLowerCase(), office };
 }
 
@@ -120,13 +127,17 @@ function isInCoram(person: Person, coram: Coram): boolean {
   return person.rank !== 'none' && coram.people.some(judge => judge.rank === person.rank && judge.surname === person.surname);
 }
 
+// Lower-case words that can appear in a line introducing a judge's words, as opposed to a sentence.
+const JOINING = new Set(['of', 'and', 'by', 'in', 'part', 'with', 'whom', 'agree', 'agrees', 'judgment', 'judgement', 'dissenting', 'concurring', 'delivered']);
+
 /** Whether a short line reads like a person's name, so that it might introduce someone else's words. */
 function readsLikeName(text: string, coram: Coram): boolean {
   if (parseNames(text)) return true;
   // "(4) The judgment of Lord Leggatt" is a numbered heading about a judge, not by one.
   if (/^\(?[\divxa-z]{1,4}[.)]\s/i.test(text) || /[’']s?\s/i.test(text) || text.length > 150) return false;
   const found = words(text);
-  if (found.some(word => coram.people.some(judge => judge.surname === word.toLowerCase()))) return true;
+  const plain = found.filter(word => /^\p{Ll}/u.test(word) && !TITLES.has(word) && !JOINING.has(word));
+  if (plain.length === 0 && found.some(word => coram.people.some(judge => judge.surname === word.toLowerCase()))) return true;
   if (/^the court\s*:?$/i.test(text)) return true;
   return /:$/.test(text) && found.length >= 2 && found.length <= 4 && found.every(word => /^\p{Lu}/u.test(word));
 }
@@ -134,20 +145,18 @@ function readsLikeName(text: string, coram: Coram): boolean {
 /** Sets `judge` on every block, and marks the headings that name a judge. */
 export function attributeBlocks(blocks: Block[], coram: Coram): void {
   let judge: string | null = null;
-  const named = (text: string) => parseNames(text)?.every(person => isInCoram(person, coram));
-  const speaker = (text: string) => (named(text) ? text.replace(/\s+:$/, ':') : null);
+  const speaker = (text: string) =>
+    (parseNames(text)?.every(person => isInCoram(person, coram)) ? text.replace(/\s+:$/, ':') : null);
 
   for (const block of blocks) {
     if (block.kind === 'front' || block.part !== null) {
       judge = null;
       continue;
     }
-    if (block.kind === 'judge') {
-      // Trust the document's own mark unless it contradicts the document's list of judges.
-      if (coram.people.length > 0 && named(block.text) === false) block.kind = 'heading';
-      judge = block.kind === 'judge' ? block.text : null;
-    } else if (block.number === null && block.text.length <= 150 && readsLikeName(block.text, coram)) {
-      judge = speaker(block.text);
+    // The source's own "author" mark is not proof: it is also put on lines like "Lord Dunedin said:".
+    if (block.kind === 'judge' || (block.number === null && block.text.length <= 150 && readsLikeName(block.text, coram))) {
+      // The source can leave capitals to its styling, so "lord leggatt" is a name here.
+      judge = speaker(block.text) ?? (block.kind === 'judge' && speaker(capitalise(block.text)) ? block.text : null);
       block.kind = judge ? 'judge' : 'heading';
     }
     // "MR JUSTICE JACK: I agree." puts the name at the start of the paragraph itself.
