@@ -1,0 +1,315 @@
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:uk="https://caselaw.nationalarchives.gov.uk/akn">
+  <judgment name="judgment">
+    <meta>
+      <identification source="#tna">
+	<FRBRWork>
+	  <FRBRthis value="https://caselaw.nationalarchives.gov.uk/id/ewca/civ/2007/588"/>
+	  <FRBRuri value="https://caselaw.nationalarchives.gov.uk/id/ewca/civ/2007/588"/>
+	  <FRBRdate date="2007-06-22" name="judgment"/>
+	  <FRBRauthor href="#ewca-civil"/>
+	  <FRBRcountry value="GB-UKM"/>
+	  <FRBRnumber value="588"/>
+	  <FRBRname value="Pozzoli Spa v BDMO SA &amp; Anor"/>
+	</FRBRWork>
+	<FRBRExpression>
+	  <FRBRthis value="https://caselaw.nationalarchives.gov.uk/ewca/civ/2007/588"/>
+	  <FRBRuri value="https://caselaw.nationalarchives.gov.uk/ewca/civ/2007/588"/>
+	  <FRBRdate date="2007-06-22" name="judgment"/>
+	  <FRBRauthor href="#ewca-civil"/>
+	  <FRBRlanguage language="eng"/>
+	</FRBRExpression>
+	<FRBRManifestation>
+	  <FRBRthis value="https://caselaw.nationalarchives.gov.uk/ewca/civ/2007/588/data.xml"/>
+	  <FRBRuri value="https://caselaw.nationalarchives.gov.uk/ewca/civ/2007/588/data.xml"/>
+	  <FRBRdate date="2024-11-08T19:08:42" name="transform"/>
+	  <FRBRdate date="2024-11-22T05:26:03" name="tna-enriched"/>
+	  <FRBRauthor href="#tna"/>
+	  <FRBRformat value="application/xml"/>
+	</FRBRManifestation>
+      </identification>
+      <lifecycle source="#">
+	<eventRef date="2007-06-22" refersTo="#judgment" source="#"/>
+      </lifecycle>
+      <references source="#tna">
+	<TLCOrganization eId="ewca-civil" href="https://www.gov.uk/courts-tribunals/court-of-appeal-civil-division" shortForm="Court of Appeal Criminal Division" showAs="The Court of Appeal of England and Wales (Civil Division)"/>
+	<TLCOrganization eId="tna" href="https://www.nationalarchives.gov.uk/" showAs="The National Archives"/>
+	<TLCEvent eId="judgment" href="#" showAs="judgment"/>
+	<TLCPerson eId="pozzoli-spa" href="" showAs="Pozzoli SPA"/>
+	<TLCRole eId="appellant" href="" showAs="Appellant"/>
+      </references>
+      <proprietary source="#">
+	<uk:court>EWCA-Civil</uk:court>
+	<uk:year>2007</uk:year>
+	<uk:number>588</uk:number>
+	<uk:cite>[2007] EWCA Civ 588</uk:cite>
+	<uk:parser>0.26.10</uk:parser>
+	<uk:hash>84d01c260f014b71cfa8810345f01cf845a975e87a4345981e3ae2671e0121f8</uk:hash>
+	<uk:tna-enrichment-engine>6.0.2</uk:tna-enrichment-engine>
+      </proprietary>
+      
+    </meta>
+    <header>
+      <p class="CoverText">Neutral Citation Number: <neutralCitation>[2007] EWCA Civ 588</neutralCitation></p>
+      <p class="CoverText">Case No: <docketNumber>A3/2006/1609</docketNumber></p>
+      <p class="CoverMain"><courtType refersTo="#ewca-civil">IN THE SUPREME COURT OF JUDICATURE</courtType></p>
+      <p class="CoverMain"><courtType refersTo="#ewca-civil">COURT OF APPEAL (CIVIL DIVISION)</courtType></p>
+      <p class="CoverMain">ON APPEAL FROM THE HIGH COURT OF JUSTICE</p>
+      <p class="CoverMain">CHANCERY DIVISION (PATENTS COURT)</p>
+      <p class="CoverMain">The Hon Mr Justice Lewison</p>
+      <p class="CoverMain">HC05 C01824</p>
+      <p class="CoverText">Royal Courts of Justice</p>
+      <p class="CoverText">Strand, London, WC2A 2LL</p>
+      <p class="CoverText">Date: <docDate date="2007-06-22" refersTo="#judgment">22/06/2007</docDate></p>
+      <p>Before :</p>
+      <p class="CoverMain">THE RT HON LORD JUSTICE MUMMERY</p>
+      <p class="CoverMain">THE RT HON LORD JUSTICE KEENE</p>
+      <p class="CoverMain">and</p>
+      <p class="CoverMain">THE RT HON LORD JUSTICE JACOB</p>
+      <p>- - - - - - - - - - - - - - - - - - - - -</p>
+      <p>Between :</p>
+      <table uk:widths="0.91in 4.31in 1in">
+	<tr>
+	  <td>
+	    <p/>
+	  </td>
+	  <td>
+	    <p><party as="#appellant" refersTo="#pozzoli-spa">Pozzoli SPA</party></p>
+	    <p>(a company incorporated under the laws of Italy)</p>
+	  </td>
+	  <td>
+	    <p class="CoverMain"><role refersTo="#appellant">Appellant/</role></p>
+	    <p class="CoverMain"><role refersTo="#appellant">Claimant</role></p>
+	  </td>
+	</tr>
+	<tr>
+	  <td>
+	    <p/>
+	  </td>
+	  <td>
+	    <p>- and -</p>
+	  </td>
+	  <td>
+	    <p/>
+	  </td>
+	</tr>
+	<tr>
+	  <td>
+	    <p/>
+	  </td>
+	  <td>
+	    <blockContainer>
+	      <num>(1)</num>
+	      <p>BDMO SA</p>
+	    </blockContainer>
+	    <p>(a company incorporated under the laws of Belgium)</p>
+	    <p>(2)  Moulage Industriel de Perseigne SA</p>
+	    <p/>
+	  </td>
+	  <td>
+	    <p class="CoverMain">Respond-ents/</p>
+	    <p class="CoverMain">Claimants</p>
+	  </td>
+	</tr>
+      </table>
+      <p>- - - - - - - - - - - - - - - - - - - - -</p>
+      <p>- - - - - - - - - - - - - - - - - - - - -</p>
+      <p>James Mellor QC and Thomas Mitcheson (instructed by Messrs Bristows) for the Appellant</p>
+      <p>Henry Carr QC and Michael Hicks (instructed by Redd Solicitors LLP) for the Respondents</p>
+      <p>Hearing dates : 19/20 April 2007</p>
+      <p>- - - - - - - - - - - - - - - - - - - - -</p>
+      <p class="CoverDesc">Judgment</p>
+    </header>
+    <judgmentBody>
+<decision>
+<level class="author">
+	  <content>
+	    <p>Lord Justice Jacob:</p>
+	  </content>
+	</level>
+<level eId="lvl_13">
+	  <heading class="ParaLevel1">Infringement</heading>
+	  <paragraph eId="para_67">
+	    <num>67.</num>
+	    <content>
+	      <p class="ParaLevel1">It is not really necessary to go into this.   But in deference to the arguments, and having regard to the fact that other courts may find my view helpful, I will do so briefly.  Whether or not the defendants&#8217; product falls within claim 1 depends on two issues of construction, on both of which the Judge ruled against Pozzoli.</p>
+	      <block name="embeddedStructure"><embeddedStructure>
+		  <level>
+		    <content>
+		      <p class="ParaLevel1">&#8220;Discs being axially retained in said seats so that each of the discs can be individually gripped and axially detached for removal&#8221;</p>
+		    </content>
+		  </level>
+		</embeddedStructure></block>
+	    </content>
+	  </paragraph>
+	  <paragraph eId="para_68">
+	    <num>68.</num>
+	    <content>
+	      <p class="ParaLevel1">This point arises because in the defendants&#8217; product a conventional centre-holding rose is not used.  Instead the discs are retained at the edges.  The judge described it thus:</p>
+	      <block name="embeddedStructure"><embeddedStructure>
+		  <level>
+		    <content>
+		      <p class="Quote">[58]<marker name="tab"/>The Defendants&#8217; product is called the &#8220;Double Push Tray&#8221;. It consists of a single piece of moulded plastic. Each tray has a single recess with a flat floor. The recess can accommodate two discs. The discs are stored in the tray parallel to one another, and at an acute angle to the floor of the tray. Each disc is held at three points on its periphery. One disc is held by a slot cut into the vertical wall of the tray, and by two flexible tabs (one at roughly ten o&#8217;clock and the other at roughly two o&#8217;clock). The other is held by a slot in a pillar let into the floor of the tray and two tabs similarly positioned to those that hold the first disc. Both slots overhang the disc to some extent. </p>
+		    </content>
+		  </level>
+		</embeddedStructure></block>
+	    </content>
+	  </paragraph>
+	  <paragraph eId="para_69">
+	    <num>69.</num>
+	    <content>
+	      <p class="ParaLevel1">What then would the skilled man understand by &#8220;axially retained?&#8221;    If he looked at the pictures of the patent he would see the familiar rose formation holding the discs by their centres.   Would he consider that any method of holding the discs such that the first direction of removal was broadly along the axis was meant?  I think not.   He would not be aware of any other method of holding the discs (see [33] above).    If he considered that axially retain meant merely retained along the direction of the axis he would see no means to retained the disc from movement in the direction of its plane.  Yet he would know it must be fixed from all movement.   So &#8220;axially retained&#8221; is not telling you about the direction against which movement is prevented by retention, it is telling where the retention means against all movement is.</p>
+	    </content>
+	  </paragraph>
+	  <paragraph eId="para_70">
+	    <num>70.</num>
+	    <content>
+	      <p class="ParaLevel1">Both sides sought help from the text of the specification, in particular the passage I have quoted above at [46].   The fact that both sides rely upon it tells you that it is unlikely to be conclusive.    Mr Mellor submits that when it uses the words &#8220;the disc 21, which is retained, in a per se known manner, by a coupling element 23 that acts axially&#8221; that is telling the reader that what matters is axial &#8220;action&#8221; and no more.  Mr Carr submits that &#8220;acts axially&#8221; means acts on the axis, i.e. is held via the centre.  I favour Mr Carr&#8217;s interpretation.   The passage begins by in effect referring to the conventional rosette.  This holds the disc completely, preventing movement in all directions.  The mere use of the words &#8220;acts axially&#8221; in that context will be read as &#8220;acts like a rosette&#8221;.</p>
+	    </content>
+	  </paragraph>
+	  <paragraph eId="para_71">
+	    <num>71.</num>
+	    <content>
+	      <p class="ParaLevel1">The Judge rejected the wider meaning at [46-57].   His reasons are more detailed.  I agree with them but I have set out the main points in my own words here and that is enough.   </p>
+	    </content>
+	  </paragraph>
+	  <paragraph eId="para_72">
+	    <num>72.</num>
+	    <content>
+	      <p class="ParaLevel1">The French Court  reasoned the same way.  It reasoned thus:</p>
+	      <block name="embeddedStructure"><embeddedStructure>
+		  <level>
+		    <content>
+		      <p class="Quote">Axial retention implies that the disc can be moved neither upwards along the axis nor sideways.  If the meaning of the expression &#8216;axially&#8217; was that given by the company POZZOLI, it would be admitted when the discs can be moved sideways in the container, as no other feature addresses a peripheral or other holding of the disc, which is contrary to one of the aims of the invention.  &#8216;Another object of the invention is to provide a container that, by virtue of its particular constructive features, gives the greatest assurances of reliability and safety in use. </p>
+		    </content>
+		  </level>
+		</embeddedStructure></block>
+	    </content>
+	  </paragraph>
+	  <paragraph eId="para_73">
+	    <num>73.</num>
+	    <content>
+	      <p class="ParaLevel1">I am conscious that the Landsgericht in D&#252;sseldorf gave a wider construction in the corresponding action in Germany.  In a decision of 26<span style="vertical-align:super;font-size:smaller">th</span> April 2006 in an action between Pozzoli and Esatec it said:</p>
+	      <block name="embeddedStructure"><embeddedStructure>
+		  <level>
+		    <content>
+		      <p class="Quote">We cannot see matters as the Defendant does.  In both the English procedural language and German translation, characteristic 4 as worded [i.e. that the discs be axially retained in said seats] can only be taken to mean that the discs are retained axially in the seats.  This says nothing as to how they are retained or how, or where the means which retain the discs are arranged.  It is not specified, in particular, that the discs are even retained axially by an axial (that is, in the axis of symmetry) retainer.</p>
+		    </content>
+		  </level>
+		  <level>
+		    <content>
+		      <p class="Quote">This understanding is supported by the specification of the patent at issue, which is also to be used in interpreting the claims, Art. 69 para. 1 EPC.  Because, from what the specification states, the problem underlying the patent at issue is above all to provide a container for a plurality of discs which can take one or more discs and which at the same time enables them to be withdrawn individually (Exhibit K 2, p. 1, para 5).  It is immaterial for this purpose whether the discs are retained by a component arranged [in the axis of symmetry], i.e. centrally, or whether this is done by components arranged otherwise.  On the other hand, it is essential for a container which is to take a plurality of discs and CDs in particular that the discs retained are protected against movement in the axis of symmetry which could result in the discs being damaged or in disadvantageous noise.  The other aims pursued by the teaching as explained in the patent at issue, such as being extremely rugged and reliable in use (cf. Exhibit K 2, p. 1 et seq), require the discs to be retained in an axial direction;  on the other hand, the arrangement of the retaining means, and a central arrangement in particular, is not of essential importance.  Nor is there anything else anywhere in the specification which can be taken to mean that the invention requires the elements retaining the discus have to be arranged centrally.  An axially facing connection does not appear until sub-claim 9, in fact.  The mere fact that the embodiment as in the invention shown in the diagrams of the patent at issue shows a coupling element 23, of which the specification states that the disc 23 is retained in this and that it acts axially in known fashion (cf. Exhibit K 2, p. 3, para. 5) does not contradict this.  It merely shows that the teaching in the patent at issue can be achieved by way of such an arrangement.  There is nothing in the patent at issue at this point which could be taken to mean that the patent at issue is restricted to such a centrally arranged retaining element either.</p>
+		    </content>
+		  </level>
+		</embeddedStructure></block>
+	    </content>
+	  </paragraph>
+	  <paragraph eId="para_74">
+	    <num>74.</num>
+	    <content>
+	      <p class="ParaLevel1">With respect I do not agree.   What this reasoning omits is the fact that if axial retention relates merely to the direction of retention, there is nothing in the claim calling for sideways retention.   </p>
+	    </content>
+	  </paragraph>
+	  <paragraph eId="para_75">
+	    <num>75.</num>
+	    <intro>
+	      <p class="ParaLevel1">The German court also had a point on claim 9.  In the end before us it was agreed that this did not support either side&#8217;s construction so I say no more about it.</p>
+	    </intro>
+	    <subparagraph>
+	      <content>
+		<p class="ParaLevel1">Seats and regions</p>
+	      </content>
+	    </subparagraph>
+	  </paragraph>
+	  <paragraph eId="para_76">
+	    <num>76.</num>
+	    <content>
+	      <p class="ParaLevel1">The defendants&#8217; container does not have upper and lower portions as shown in the drawings in the patent.  Instead it is constructed as described by the Judge at [58] quoted above.   Whether it falls within the claim depends on the meaning of a first region and a second region .. located at a higher level than the first region.   What do those words mean?</p>
+	    </content>
+	  </paragraph>
+	  <paragraph eId="para_77">
+	    <num>77.</num>
+	    <content>
+	      <p class="ParaLevel1">Mr Mellor contends that the &#8220;region&#8221; is that portion of space which the disc will occupy if it is placed in position &#8211; a &#8220;virtual&#8221; space.  He advanced the same reasoning as that which appealed to the D&#252;sseldorf court, concerned with the same alleged infringement as us, in Pozzoli v Nickert 21<span style="vertical-align:super;font-size:smaller">st</span> February 2006.   The key parts of its reasoning read thus:</p>
+	      <block name="embeddedStructure"><embeddedStructure>
+		  <level>
+		    <content>
+		      <p class="Quote">The decisive point is not whether the partial surface of the container over which the at least one first disc is arranged and the partial surface over which the at least one second disc is located are located on different levels.  Rather it solely the relative height arrangement of the discs in relation to one another which is of importance, which makes it possible to avoid containers in which the discs (CDs for example) lie side by side. &#8230; In defining &#8216;region&#8217; the average person skilled in the art will therefore focus on the three-dimensional space in which the at least one first disc is accommodated in relation to the at least one second disc so that according to characteristic 2 b) cc) [i.e. what is (6) in the Judge&#8217;s breakdown] the only important thing is whether the at least one second disc lies above the at least one first disc.   Whether, in addition, the partial surface of the container beneath the at least one second disc lies at a higher level than the partial surface of the container below the first disc is immaterial.</p>
+		    </content>
+		  </level>
+		</embeddedStructure></block>
+	    </content>
+	  </paragraph>
+	  <paragraph eId="para_78">
+	    <num>78.</num>
+	    <content>
+	      <p class="ParaLevel1">I was attracted by this at first. When one overlaps the important thing is to keep the discs apart &#8211; there is no need for a separate step in the container to achieve this.  But one cannot construe a claim in a vacuum.  Its context is the text and drawings of the specification.  Every indication is that the &#8220;regions&#8221; are at different heights.  First, the Pozzoli drawings all show steps.   There are numerals actually denoting the &#8220;regions.&#8221;  True it is they are not that specific, but one could not even try to point to a virtual space.  Second the text clearly contemplates that a &#8220;region&#8221; is more than just a virtual space in two places.   In the passage quoted above a region has &#8220;peripheral recesses&#8221; (for a finger to get partially under the disc for removal).  A later passage says:</p>
+	      <block name="embeddedStructure"><embeddedStructure>
+		  <level>
+		    <content>
+		      <p class="Quote">An important feature of the invention is constituted by the fact that the tray-like body defines, at the bottom, a first flat surface 111 and a second flat surface 112 arranged side by side at different levels.</p>
+		    </content>
+		  </level>
+		</embeddedStructure></block>
+	      <p class="ParaLevel2">Mr Mellor submits that this only relates to the second embodiment with the swing-out tray.  It is true that it appears in a passage concerned with that embodiment, but I do not see that it would be read as of limited application.   </p>
+	    </content>
+	  </paragraph>
+	  <paragraph eId="para_79">
+	    <num>79.</num>
+	    <content>
+	      <p class="ParaLevel1">So I think the Judge was right to conclude that the regions had to be at distinct heights.  That is the only way the patentee had contemplated as a means of keeping the discs apart.</p>
+	    </content>
+	  </paragraph>
+	  <paragraph eId="para_80">
+	    <num>80.</num>
+	    <content>
+	      <p class="ParaLevel1">Again I draw comfort from the decision of the French court.  It said:</p>
+	      <block name="embeddedStructure"><embeddedStructure>
+		  <level>
+		    <content>
+		      <p class="Quote">The two regions mentioned in the patent are therefore not virtual regions intended to only define the position of the discs in relation to each other, but actual regions physically located in the tray, contrary to what the company POZZOLI maintains.</p>
+		    </content>
+		  </level>
+		  <level>
+		    <content>
+		      <p class="Quote">This arrangement is a structural and essential feature of the invention and makes it possible to achieve the aim, that is to reduce the dimensions of the container and allow the discs to be taken out independently of each other, the first being laid on a &#8216;step&#8217; and sufficiently spaced from the second.</p>
+		    </content>
+		  </level>
+		</embeddedStructure></block>
+	    </content>
+	  </paragraph>
+	  <paragraph eId="para_81">
+	    <num>81.</num>
+	    <content>
+	      <p class="ParaLevel1">Accordingly even if the patent had been valid I would not have held it infringed &#8211; the alleged infringement does not have one region higher than another.</p>
+	    </content>
+	  </paragraph>
+	  <paragraph eId="para_82">
+	    <num>82.</num>
+	    <content>
+	      <p class="ParaLevel1">So I think the appeal should be dismissed.</p>
+	    </content>
+	  </paragraph>
+	</level>
+	<level eId="lvl_14">
+	  <heading class="ParaHeading">Lord Justice Keene:</heading>
+	  <paragraph eId="para_83">
+	    <num>83.</num>
+	    <content>
+	      <p class="ParaLevel1">I agree.</p>
+	    </content>
+	  </paragraph>
+	</level>
+	<level eId="lvl_15">
+	  <heading class="ParaHeading">Lord Justice Mummery:</heading>
+	  <paragraph eId="para_84">
+	    <num>84.</num>
+	    <content>
+	      <p class="ParaLevel1">I also agree.</p>
+	    </content>
+	  </paragraph>
+	</level>
+      
+</decision>
+</judgmentBody>
+</judgment>
+</akomaNtoso>
