@@ -1,509 +1,237 @@
-// src/tna-client.ts
-// ============================================================================
-// THE NATIONAL ARCHIVES API CLIENT
-// ============================================================================
-//
-// Handles all communication with the TNA Find Case Law API.
-//
-// Rate limits: 1,000 requests per 5-minute rolling window
-// No authentication required.
-// ============================================================================
+// Client for the National Archives' Find Case Law public API.
+// Spec: https://nationalarchives.github.io/ds-find-caselaw-docs/public
 
 import { XMLParser } from 'fast-xml-parser';
-import type { CaseMetadata, CaseParagraph, SearchResult, DocumentUrls } from './types.js';
+import { citationToPath, parseCaseReference, parseNeutralCitation, type NeutralCitation } from './citations.js';
+import { parseJudgment, type Judgment } from './judgment.js';
 
-const TNA_BASE_URL = 'https://caselaw.nationalarchives.gov.uk';
+export const BASE_URL = 'https://caselaw.nationalarchives.gov.uk';
+// Tests point this at a local stub. Links in results always use BASE_URL.
+const API_URL = process.env.FIND_CASE_LAW_API_URL ?? BASE_URL;
+const USER_AGENT = 'uk-case-law-mcp-server';
+const TIMEOUT_MS = 30_000;
 
-// Generate URLs for a document
-function generateDocumentUrls(documentUri: string): DocumentUrls {
-  const normalizedUri = documentUri.startsWith('/') ? documentUri.substring(1) : documentUri;
-  return {
-    web: `${TNA_BASE_URL}/${normalizedUri}`,
-    pdf: `${TNA_BASE_URL}/${normalizedUri}/data.pdf`,
-    xml: `${TNA_BASE_URL}/${normalizedUri}/data.xml`,
-  };
+// The service allows 1,000 requests per IP address in any rolling five minutes.
+const WINDOW_MS = 5 * 60 * 1000;
+const MAX_REQUESTS = 900;
+const requestTimes: number[] = [];
+
+/** Records a request, or throws if it would exceed the rolling limit. */
+export function takeRequestSlot(now = Date.now()): void {
+  while (requestTimes[0] !== undefined && requestTimes[0] <= now - WINDOW_MS) requestTimes.shift();
+  if (requestTimes.length >= MAX_REQUESTS) {
+    const seconds = Math.ceil((requestTimes[0]! + WINDOW_MS - now) / 1000);
+    throw new Error(`This server has reached its limit of ${MAX_REQUESTS} requests in five minutes. Try again in ${seconds} seconds.`);
+  }
+  requestTimes.push(now);
 }
 
-// Rate limiting: simple token bucket
-export const RATE_LIMIT_MAX_REQUESTS = 900;  // Stay under 1000 limit
-export const RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000;  // 5 minutes
-
-let requestCount = 0;
-let windowStart = Date.now();
-
-async function checkRateLimit(): Promise<void> {
-  const now = Date.now();
-  if (now - windowStart > RATE_LIMIT_WINDOW_MS) {
-    // Reset window
-    requestCount = 0;
-    windowStart = now;
+/** Fetches from Find Case Law. Returns null for 404 and throws a readable error for anything else unexpected. */
+async function request(path: string, redirect: 'follow' | 'manual' = 'follow'): Promise<Response | null> {
+  takeRequestSlot();
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}/${path}`, {
+      headers: { 'User-Agent': USER_AGENT },
+      redirect,
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+  } catch (error) {
+    const reason = error instanceof Error && error.name === 'TimeoutError'
+      ? `did not answer within ${TIMEOUT_MS / 1000} seconds`
+      : 'could not be reached';
+    throw new Error(`Find Case Law ${reason}. Check the network connection and try again.`, { cause: error });
   }
 
-  if (requestCount >= RATE_LIMIT_MAX_REQUESTS) {
-    const waitTime = RATE_LIMIT_WINDOW_MS - (now - windowStart);
-    console.error(`Rate limit reached, waiting ${waitTime}ms`);
-    await new Promise(resolve => setTimeout(resolve, waitTime));
-    requestCount = 0;
-    windowStart = Date.now();
+  if (response.status === 404) return null;
+  if (response.status === 429) {
+    throw new Error('Find Case Law refused the request because this IP address made too many (1,000 in five minutes). Wait five minutes, then try again.');
   }
-
-  requestCount++;
+  if (response.status === 400) {
+    throw new Error(`Find Case Law rejected the search: ${(await response.text()).slice(0, 300)}`);
+  }
+  if (response.status >= 400) {
+    throw new Error(`Find Case Law returned HTTP ${response.status}. This is a fault at the service, so try again later.`);
+  }
+  return response;
 }
 
-// ============================================================================
-// COURT CODE MAPPING
-// ============================================================================
-
-// Map user-friendly court names to TNA API codes
-export const COURT_CODE_MAP: Record<string, string[]> = {
-  supreme_court: ['uksc'],
-  court_of_appeal: ['ewca/civ', 'ewca/crim'],
-  high_court: [
-    'ewhc/ch', 'ewhc/qb', 'ewhc/kb', 'ewhc/admin',
-    'ewhc/comm', 'ewhc/patents', 'ewhc/ipec', 'ewhc/tcc', 'ewhc/fam'
-  ],
-  tribunals: ['eat', 'ukut/iac', 'ukut/lc', 'ukut/aac'],
-};
-
-// Map legal areas to relevant courts
-export const LEGAL_AREA_COURTS: Record<string, string[]> = {
-  intellectual_property: ['ewhc/patents', 'ewhc/ipec', 'ewhc/ch'],
-  commercial: ['ewhc/comm', 'ewhc/ch'],
-  employment: ['eat'],
-  immigration: ['ukut/iac'],
-  family: ['ewhc/fam'],
-};
-
-// ============================================================================
-// SEARCH FUNCTION
-// ============================================================================
-
-export interface TnaSearchParams {
-  query: string;
-  courts?: string[];
+export interface SearchParams {
+  query?: string;
+  party?: string;
+  judge?: string;
+  courts: string[];
   yearFrom?: number;
   yearTo?: number;
-  limit?: number;
-  page?: number;
+  sort: 'newest' | 'oldest';
+  limit: number;
+  page: number;
 }
 
-export async function searchTna(params: TnaSearchParams): Promise<SearchResult[]> {
-  await checkRateLimit();
-
-  const url = new URL(`${TNA_BASE_URL}/atom.xml`);
-  url.searchParams.set('query', params.query);
-  url.searchParams.set('order', '-date');  // Newest first
-  url.searchParams.set('per_page', String(Math.min(params.limit || 50, 50)));
-
-  if (params.page) {
-    url.searchParams.set('page', String(params.page));
-  }
-
-  // Note: Court filtering via API is currently disabled due to API format issues
-  // The TNA API returns 400 for court parameter. Filter results locally instead.
-  // TODO: Investigate correct court filter format when TNA API docs are updated
-
-  // Note: TNA API doesn't have native year filtering in search
-  // We filter results after fetching
-
-  const response = await fetch(url.toString(), {
-    headers: {
-      'Accept': 'application/atom+xml',
-      'User-Agent': 'UKCaseLawMCP/1.0',
-    },
-  });
-
-  if (!response.ok) {
-    if (response.status === 429) {
-      throw new Error('TNA API rate limit exceeded. Please wait a few minutes.');
-    }
-    throw new Error(`TNA API error: ${response.status} ${response.statusText}`);
-  }
-
-  const xml = await response.text();
-  const results = parseAtomFeed(xml);
-
-  // Apply year filtering
-  return results.filter(r => {
-    if (!r.date) return true;
-    const year = new Date(r.date).getFullYear();
-    if (params.yearFrom && year < params.yearFrom) return false;
-    if (params.yearTo && year > params.yearTo) return false;
-    return true;
-  });
+export interface SearchResult {
+  title: string;
+  citation: string | null;
+  uri: string;
+  court: string;
+  date: string | null;
+  url: string;
+  pdf_url: string | null;
+  full_text: boolean;
 }
 
-// ============================================================================
-// ATOM FEED PARSER
-// ============================================================================
-
-interface AtomLink {
-  '@_href': string;
-  '@_type': string;
+export interface SearchPage {
+  results: SearchResult[];
+  /** Matches across all pages, rounded up to a multiple of 10. Null when the feed does not say. */
+  totalAtMost: number | null;
 }
 
-interface AtomEntry {
-  id: string;
-  title: string | { '#text': string };
-  published?: string;
-  updated?: string;
-  summary?: string | { '#text': string };
-  author?: { name: string };
-  link?: AtomLink | AtomLink[];
-  'tna:identifier'?: Array<{ '@_value': string; '@_type': string; '@_slug'?: string }> | { '@_value': string; '@_type': string; '@_slug'?: string };
-  'tna:uri'?: string;
-}
+export async function searchJudgments(params: SearchParams): Promise<SearchPage> {
+  const search = new URLSearchParams();
+  if (params.query) search.set('query', params.query);
+  if (params.party) search.set('party', params.party);
+  if (params.judge) search.set('judge', params.judge);
+  for (const court of params.courts) search.append('court', court);
+  if (params.yearFrom !== undefined) setDate(search, 'from_date', 1, 1, params.yearFrom);
+  if (params.yearTo !== undefined) setDate(search, 'to_date', 31, 12, params.yearTo);
+  search.set('order', params.sort === 'oldest' ? 'date' : '-date');
+  search.set('per_page', String(params.limit));
+  search.set('page', String(params.page));
+  // Without this the service hides decisions it only holds as a PDF.
+  search.set('minimum_availability', 'document');
 
-interface AtomFeedResult {
-  feed: {
-    entry?: AtomEntry | AtomEntry[];
-  };
-}
-
-function parseAtomFeed(xml: string): SearchResult[] {
-  const parser = new XMLParser({
-    ignoreAttributes: false,
-    attributeNamePrefix: '@_',
-  });
-
-  const feed = parser.parse(xml) as AtomFeedResult;
-
-  // Handle empty results
-  if (!feed.feed || !feed.feed.entry) {
-    return [];
-  }
-
-  // Normalize to array (single result comes as object)
-  const entries = Array.isArray(feed.feed.entry)
-    ? feed.feed.entry
-    : [feed.feed.entry];
-
-  return entries.map((entry) => {
-    // Extract neutral citation and document slug from identifier elements
-    let neutralCitation: string | null = null;
-    let documentSlug: string | null = null;
-
-    if (entry['tna:identifier']) {
-      const identifiers = Array.isArray(entry['tna:identifier'])
-        ? entry['tna:identifier']
-        : [entry['tna:identifier']];
-
-      const ncn = identifiers.find((i) => i['@_type'] === 'ukncn');
-      if (ncn) {
-        neutralCitation = ncn['@_value'];
-        // The slug is in the same identifier element
-        documentSlug = ncn['@_slug'] || null;
-      }
-    }
-
-    // Fall back to extracting URI from the alternate link if slug not found
-    if (!documentSlug && entry.link) {
-      const links = Array.isArray(entry.link) ? entry.link : [entry.link];
-      const xmlLink = links.find((l) => l['@_type'] === 'application/akn+xml');
-      if (xmlLink?.['@_href']) {
-        // Extract slug from URL like https://caselaw.../ewca/civ/2025/1633/data.xml
-        const match = xmlLink['@_href'].match(/nationalarchives\.gov\.uk\/(.+)\/data\.xml$/);
-        if (match?.[1]) {
-          documentSlug = match[1];
-        }
-      }
-    }
-
-    // Extract snippet - handle cases where summary is an object or empty
-    let snippet = '';
-    if (entry.summary) {
-      if (typeof entry.summary === 'string') {
-        snippet = entry.summary;
-      } else if (entry.summary['#text']) {
-        snippet = entry.summary['#text'];
-      }
-    }
-
-    const docUri = documentSlug || entry['tna:uri'] || extractUriFromId(entry.id);
-    
-    // Handle title being string or object
-    let title = 'Untitled';
-    if (typeof entry.title === 'string') {
-      title = entry.title;
-    } else if (entry.title && typeof entry.title === 'object' && entry.title['#text']) {
-      title = entry.title['#text'];
-    }
-
-    return {
-      documentUri: docUri,
-      neutralCitation,
-      title,
-      court: entry.author?.name || 'Unknown Court',
-      date: entry.published ? entry.published.substring(0, 10) : null,
-      snippet,
-      source: 'tna' as const,
-      score: 1.0,  // TNA doesn't provide relevance scores
-      urls: generateDocumentUrls(docUri),
-    };
-  });
-}
-
-function extractUriFromId(id: string): string {
-  // ID format: https://caselaw.nationalarchives.gov.uk/ewca/civ/2007/588
-  const match = id.match(/nationalarchives\.gov\.uk\/(.+)$/);
-  return match?.[1] ?? id;
-}
-
-// ============================================================================
-// GET CASE CONTENT
-// ============================================================================
-
-export async function getTnaCaseContent(uri: string): Promise<{
-  metadata: CaseMetadata;
-  paragraphs: CaseParagraph[];
-  judges: string[];
-} | null> {
-  await checkRateLimit();
-
-  // Normalize URI (remove leading slash if present)
-  const normalizedUri = uri.startsWith('/') ? uri.substring(1) : uri;
-
-  const url = `${TNA_BASE_URL}/${normalizedUri}/data.xml`;
-
-  const response = await fetch(url, {
-    headers: {
-      'Accept': 'application/xml',
-      'User-Agent': 'UKCaseLawMCP/1.0',
-    },
-  });
-
-  if (!response.ok) {
-    if (response.status === 404) {
-      return null;
-    }
-    throw new Error(`TNA API error: ${response.status} ${response.statusText}`);
-  }
-
-  const xml = await response.text();
-  return parseLegalDocML(xml, normalizedUri);
-}
-
-// ============================================================================
-// LEGALDOCML PARSER
-// ============================================================================
-//
-// TNA uses Akoma Ntoso (LegalDocML) XML format.
-// Key namespaces:
-// - akn: http://docs.oasis-open.org/legaldocml/ns/akn/3.0
-// - uk: https://caselaw.nationalarchives.gov.uk/akn
-// ============================================================================
-
-// TNA's proprietary metadata only ever provides a court code (e.g. "EWHC-Chancery-IntellectualProperty",
-// "EWCA-Civil", "UKUT-AAC") — a separate human-readable name is not part of the API. Humanize the code
-// instead of hardcoding a lookup table that would need updating every time TNA adds a tribunal chamber.
-function humanizeCourtCode(code: string): string {
-  return code.replace(/-/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
-}
-
-function parseLegalDocML(xml: string, uri: string): {
-  metadata: CaseMetadata;
-  paragraphs: CaseParagraph[];
-  judges: string[];
-} {
-  const parser = new XMLParser({
-    ignoreAttributes: false,
-    attributeNamePrefix: '@_',
-    removeNSPrefix: true,  // Remove namespace prefixes for easier access
-  });
-
-  const doc = parser.parse(xml);
-
-  // Navigate to the judgment content
-  const akomaNtoso = doc.akomaNtoso || doc['akn:akomaNtoso'] || {};
-  const judgment = akomaNtoso.judgment || {};
-  const meta = judgment.meta || {};
-  const judgmentBody = judgment.judgmentBody || {};
-
-  // Extract metadata
-  const identification = meta.identification || {};
-  const frbrWork = identification.FRBRWork || {};
-
-  // Get title
-  let title = 'Untitled';
-  if (frbrWork.FRBRname && frbrWork.FRBRname['@_value']) {
-    title = frbrWork.FRBRname['@_value'];
-  }
-
-  // Get date
-  let date: string | null = null;
-  if (frbrWork.FRBRdate && frbrWork.FRBRdate['@_date']) {
-    date = frbrWork.FRBRdate['@_date'];
-  }
-
-  // Get neutral citation
-  let neutralCitation: string | null = null;
-  const proprietary = meta.proprietary || {};
-  if (proprietary.cite) {
-    neutralCitation = proprietary.cite;
-  }
-
-  // Get court
-  let court = 'Unknown';
-  let courtName = 'Unknown Court';
-  if (proprietary.court) {
-    court = proprietary.court;
-    courtName = humanizeCourtCode(proprietary.court);
-  }
-  if (proprietary.courtName) {
-    courtName = proprietary.courtName;
-  }
-
-  // Extract judges from header
-  const judges: string[] = [];
-  const header = judgment.header || {};
-  if (header.judge) {
-    const judgeElements = Array.isArray(header.judge) ? header.judge : [header.judge];
-    for (const j of judgeElements) {
-      if (typeof j === 'string') {
-        judges.push(j);
-      } else if (j['#text']) {
-        judges.push(j['#text']);
-      }
-    }
-  }
-
-  // Extract paragraphs from judgment body
-  const paragraphs: CaseParagraph[] = [];
-  extractParagraphs(judgmentBody, paragraphs);
-
+  const response = await request(`atom.xml?${search}`);
+  const { results, lastPage } = parseFeed(response ? await response.text() : '');
   return {
-    metadata: {
-      documentUri: uri,
-      neutralCitation,
-      title,
-      court,
-      courtName,
-      date,
-      source: 'tna',
-      urls: generateDocumentUrls(uri),
-    },
-    paragraphs,
-    judges,
+    results,
+    // The feed gives no total. Its "last" page number is counted in tens
+    // whatever per_page is, so it is only certain to mean that when limit is 10.
+    totalAtMost: params.limit === 10 && lastPage !== null ? lastPage * 10 : null,
   };
 }
 
-function extractParagraphs(node: any, paragraphs: CaseParagraph[], depth = 0): void {
-  if (!node || typeof node !== 'object') return;
+function setDate(search: URLSearchParams, name: string, day: number, month: number, year: number): void {
+  search.set(`${name}_0`, String(day));
+  search.set(`${name}_1`, String(month));
+  search.set(`${name}_2`, String(year));
+}
 
-  // Look for paragraph elements
-  if (node.paragraph || node.p) {
-    const paraElements = node.paragraph || node.p;
-    const paras = Array.isArray(paraElements) ? paraElements : [paraElements];
+interface FeedLink { '@_href': string; '@_rel': string; '@_type'?: string }
+interface FeedIdentifier { '#text': string; '@_slug': string; '@_type': string }
+interface FeedEntry {
+  title?: string;
+  published?: string;
+  author?: { name?: string };
+  link: FeedLink[];
+  'tna:identifier'?: FeedIdentifier[];
+  'tna:contenthash'?: string;
+}
 
-    for (const para of paras) {
-      // Get paragraph number - handle number, string, or object with #text
-      let paraNum = paragraphs.length + 1;
-      if (para.num !== undefined && para.num !== null) {
-        if (typeof para.num === 'number') {
-          paraNum = para.num;
-        } else if (typeof para.num === 'string') {
-          const match = para.num.match(/\d+/);
-          if (match?.[0]) {
-            paraNum = parseInt(match[0], 10);
-          }
-        } else if (typeof para.num === 'object' && para.num['#text']) {
-          const numText = String(para.num['#text']);
-          const match = numText.match(/\d+/);
-          if (match?.[0]) {
-            paraNum = parseInt(match[0], 10);
-          }
-        }
-      }
+const feedParser = new XMLParser({
+  ignoreAttributes: false,
+  htmlEntities: true,
+  parseTagValue: false,
+  isArray: name => name === 'entry' || name === 'link' || name === 'tna:identifier',
+});
 
-      // Get paragraph text
-      let text = '';
-      if (para.content) {
-        text = extractText(para.content);
-      } else if (para['#text']) {
-        text = para['#text'];
-      } else {
-        text = extractText(para);
-      }
+export function parseFeed(xml: string): { results: SearchResult[]; lastPage: number | null } {
+  const feed = feedParser.parse(xml).feed as { entry?: FeedEntry[]; link?: FeedLink[] } | undefined;
+  if (!feed) throw new Error('Find Case Law returned something other than a search feed. Try again later.');
 
-      if (text.trim()) {
-        paragraphs.push({
-          number: paraNum,
-          text: text.trim(),
-        });
-      }
-    }
+  const last = feed.link?.find(l => l['@_rel'] === 'last')?.['@_href'];
+  return {
+    results: (feed.entry ?? []).map(toSearchResult),
+    lastPage: last ? Number(new URL(last).searchParams.get('page')) : null,
+  };
+}
+
+function toSearchResult(entry: FeedEntry): SearchResult {
+  const alternates = entry.link.filter(l => l['@_rel'] === 'alternate');
+  const url = alternates.find(l => !l['@_type'])?.['@_href'];
+  if (!url) throw new Error('Find Case Law returned a search result without a link. Try again later.');
+  const uri = new URL(url).pathname.slice(1);
+
+  const citations = (entry['tna:identifier'] ?? []).filter(i => i['@_type'] === 'ukncn');
+  const citation = citations.find(i => i['@_slug'] === uri) ?? citations[0];
+  return {
+    title: entry.title || 'Untitled',
+    citation: citation?.['#text'] ?? null,
+    uri,
+    court: entry.author?.name ?? 'Unknown court',
+    date: entry.published?.slice(0, 10) ?? null,
+    url,
+    pdf_url: alternates.find(l => l['@_type'] === 'application/pdf')?.['@_href'] ?? null,
+    // The feed only hashes documents that have text. The rest are PDF only.
+    full_text: entry['tna:contenthash'] !== undefined,
+  };
+}
+
+// Reading a long judgment takes several calls, so keep the last few for a short time.
+const CACHE_MS = 5 * 60 * 1000;
+const CACHE_SIZE = 5;
+const cache = new Map<string, { judgment: Judgment; expires: number }>();
+
+/** Fetches a judgment by neutral citation, Find Case Law path, URL or document UUID. Returns null if it is not held. */
+export async function getJudgment(input: string): Promise<Judgment | null> {
+  const cached = cache.get(input);
+  if (cached && cached.expires > Date.now()) return cached.judgment;
+
+  const judgment = await lookUp(input);
+  if (judgment) {
+    cache.delete(input);
+    cache.set(input, { judgment, expires: Date.now() + CACHE_MS });
+    if (cache.size > CACHE_SIZE) cache.delete(cache.keys().next().value!);
   }
+  return judgment;
+}
 
-  // Recurse into child nodes. Skip embedded/quoted structures (e.g. legislation quoted
-  // verbatim inside a paragraph, wrapped in <block name="embeddedStructure">) - their text
-  // is already captured as part of the containing paragraph via extractText() above.
-  // Descending further would re-harvest their independent internal numbering (e.g. "(1)",
-  // "(a)") as if it were more top-level judgment paragraphs, producing duplicate/colliding
-  // paragraph numbers.
-  for (const key of Object.keys(node)) {
-    if (key.startsWith('@_') || key === '#text') continue;
-    if (key === 'embeddedStructure' || key === 'quotedStructure') continue;
-    extractParagraphs(node[key], paragraphs, depth + 1);
+async function lookUp(input: string): Promise<Judgment | null> {
+  const reference = parseCaseReference(input);
+  switch (reference.kind) {
+    case 'path':
+      return fetchJudgment(reference.path);
+    case 'uuid': {
+      // Documents are only served at their public path, which /id/<uuid> redirects to.
+      const location = (await request(`id/${reference.uuid}`, 'manual'))?.headers.get('location');
+      return location ? fetchJudgment(new URL(location, BASE_URL).pathname.slice(1)) : null;
+    }
+    case 'citation': {
+      const direct = reference.citation.court === 'ewhc' && !reference.citation.division
+        ? null
+        : await fetchJudgment(citationToPath(reference.citation));
+      if (direct) return direct;
+      const path = await findPathByCitation(reference.citation);
+      return path ? fetchJudgment(path) : null;
+    }
   }
 }
 
-function extractText(node: any): string {
-  if (typeof node === 'string') return node;
-  if (typeof node !== 'object' || node === null) return '';
-
-  let text = '';
-
-  if (node['#text']) {
-    text += node['#text'];
-  }
-
-  for (const key of Object.keys(node)) {
-    if (key.startsWith('@_') || key === '#text') continue;
-    const child = node[key];
-    if (Array.isArray(child)) {
-      for (const item of child) {
-        text += ' ' + extractText(item);
-      }
-    } else {
-      text += ' ' + extractText(child);
-    }
-  }
-
-  return text.replace(/\s+/g, ' ').trim();
+async function fetchJudgment(path: string): Promise<Judgment | null> {
+  const response = await request(`${path}/data.xml`);
+  return response && parseJudgment(await response.text(), path);
 }
 
-// ============================================================================
-// CITATION PARSING
-// ============================================================================
-
-// Convert neutral citation to TNA URI
-export function citationToUri(citation: string): string | null {
-  // Pattern: [YEAR] COURT NUMBER
-  // Examples:
-  // [2024] UKSC 1 -> uksc/2024/1
-  // [2007] EWCA Civ 588 -> ewca/civ/2007/588
-  // [2023] EWHC 123 (Patents) -> ewhc/patents/2023/123
-
-  const match = citation.match(/\[(\d{4})\]\s+(\w+)\s+(?:(\w+)\s+)?(\d+)/);
-  if (!match) return null;
-
-  const year = match[1];
-  const court1 = match[2];
-  const court2 = match[3];
-  const number = match[4];
-
-  if (!year || !court1 || !number) return null;
-
-  const courtParts = [court1.toLowerCase()];
-  if (court2) {
-    courtParts.push(court2.toLowerCase());
+/** Paths usually mirror the citation, but not always, so fall back to searching for the citation itself. */
+async function findPathByCitation(citation: NeutralCitation): Promise<string | null> {
+  const court = citation.court === 'ewca' ? `ewca ${citation.division ?? ''}` : citation.court;
+  const { results } = await searchJudgments({
+    query: `"[${citation.year}] ${court} ${citation.number}"`,
+    courts: [],
+    // A judgment is older than the ones that cite it.
+    sort: 'oldest',
+    limit: 50,
+    page: 1,
+  });
+  const matches = results.filter(result => {
+    const held = result.citation && parseNeutralCitation(result.citation);
+    return held
+      && held.year === citation.year
+      && held.court === citation.court
+      && held.number === citation.number
+      // High Court numbers run across all divisions, and the division is often cited wrongly.
+      && (citation.division === null || citation.court === 'ewhc' || held.division === citation.division);
+  });
+  if (matches.length > 1) {
+    throw new Error(`That citation matches more than one judgment: ${matches.map(m => `${m.citation} (${m.title})`).join('; ')}. Give the full citation.`);
   }
-
-  // Handle subdivision in parentheses like (Patents)
-  const subdivMatch = citation.match(/\((\w+)\)/);
-  if (subdivMatch?.[1]) {
-    courtParts.push(subdivMatch[1].toLowerCase());
-  }
-
-  return `${courtParts.join('/')}/${year}/${number}`;
+  return matches[0]?.uri ?? null;
 }

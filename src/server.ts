@@ -1,229 +1,141 @@
-// src/server.ts
-// ============================================================================
-// UK CASE LAW MCP SERVER
-// ============================================================================
-//
-// Provides Claude with tools to search and retrieve UK case law.
-//
-// Tools provided:
-// - uklaw_search: Search across all case law
-// - uklaw_get_case: Get full text of a specific case
-// ============================================================================
-
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+#!/usr/bin/env node
+import { McpServer } from '@modelcontextprotocol/server';
+import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { z } from 'zod';
+import packageJson from '../package.json' with { type: 'json' };
+import { citationToPath, parseNeutralCitation } from './citations.js';
+import { COURTS, LEGAL_AREA_COURTS, LEGAL_AREAS, selectCourts } from './courts.js';
+import { formatJudgment, formatSearch, type SearchOutput } from './format.js';
+import { getJudgment, searchJudgments } from './tna-client.js';
 
-import { searchCaseLaw } from './search.js';
-import { getCaseByUri, getCaseByCitation } from './cases.js';
-import { formatSearchResults, formatCaseContent } from './formatters.js';
-import type { SearchParams } from './search.js';
+const year = z.number().int().min(1800).max(2100).optional();
+const searchText = z.string().trim().min(2).optional();
 
-const CURRENT_YEAR = new Date().getFullYear();
-
-// ============================================================================
-// SERVER INITIALIZATION
-// ============================================================================
-
-const server = new McpServer({
-  name: 'uk-case-law',
-  version: '1.0.0',
+// Unknown arguments are rejected, so a misspelt filter is never silently ignored.
+const searchInput = z.strictObject({
+  query: searchText.describe(
+    'Words to find in the full text. A judgment must contain every word, so use two to four distinctive terms, not a sentence. ' +
+    'Put a phrase in double quotes: "loss of a chance". Omit to list judgments by the other filters alone.'
+  ),
+  party: searchText.describe('Word from the name of a party, for example "Getty".'),
+  judge: searchText.describe('Word from the name of a judge, for example "Leggatt".'),
+  court: z.enum(COURTS).default('any').describe(
+    'Court or group of courts. Groups: supreme_court, privy_council, court_of_appeal, high_court, family_court, court_of_protection, ' +
+    'county_court, crown_court, tribunals. Or one court by its code, such as "ewhc/ch" (Chancery), "ewhc/kb" (King\'s and Queen\'s Bench), ' +
+    '"ewhc/pat" (Patents) or "eat" (Employment Appeal Tribunal).'
+  ),
+  legal_area: z.enum(LEGAL_AREAS).default('any').describe(
+    'Limits the search to the courts that mainly hear this area, including appeals. It does not check what a judgment is about, ' +
+    'so put the subject in query as well.'
+  ),
+  year_from: year.describe('Earliest year of the decision, inclusive.'),
+  year_to: year.describe('Latest year of the decision, inclusive.'),
+  sort: z.enum(['newest', 'oldest']).default('newest').describe('Order by decision date. The service has no relevance ranking.'),
+  limit: z.number().int().min(1).max(50).default(10).describe('Results per page.'),
+  page: z.number().int().min(1).default(1).describe('Page number. Keep limit the same when moving between pages.'),
 });
 
-// ============================================================================
-// TOOL: uklaw_search
-// ============================================================================
-//
-// Primary search tool. Searches TNA API (2003+).
-// ============================================================================
+const searchOutput = z.object({
+  results: z.array(z.object({
+    title: z.string(),
+    citation: z.string().nullable().describe('Neutral citation, or null if the decision has none.'),
+    uri: z.string().describe('Pass this to uklaw_get_case.'),
+    court: z.string(),
+    date: z.string().nullable().describe('Decision date, YYYY-MM-DD.'),
+    url: z.string(),
+    pdf_url: z.string().nullable(),
+    full_text: z.boolean().describe('False when only a PDF exists, so uklaw_get_case cannot return the text.'),
+  })),
+  total_at_most: z.number().nullable().describe('Matches on all pages, rounded up to a multiple of 10. Null if unknown.'),
+  page: z.number(),
+  next_page: z.number().nullable().describe('Page to request next, or null when there are no more results.'),
+  notes: z.array(z.string()),
+});
 
-server.tool(
-  'uklaw_search',
-  `Search UK case law across all courts and tribunals.
+const getCaseInput = z.strictObject({
+  citation: z.string().trim().min(1).describe(
+    'Neutral citation, such as "[2024] UKSC 1" or "[2023] EWHC 123 (Ch)", or the uri or URL from a uklaw_search result, such as "uksc/2024/1".'
+  ),
+  paragraphs: z.string().optional().describe('One paragraph number or a range, such as "23" or "23-45". Omit to read from the start.'),
+  contains: searchText.describe(
+    'Return only the paragraphs that contain this exact wording. Ignores case. Use it to find a passage in a long judgment.'
+  ),
+  offset: z.number().int().min(0).default(0).describe('Where to continue. Use the value given at the end of an incomplete result.'),
+  include_metadata: z.boolean().default(true).describe('Include the title, court, date, judges, links and cover page.'),
+});
 
-Returns ranked results with:
-- Neutral citations (e.g., [2024] UKSC 1)
-- Case titles
-- Courts and dates
-- Brief snippets
+function createServer(): McpServer {
+  const server = new McpServer({ name: 'uk-case-law', title: 'UK Case Law', version: packageJson.version });
+  const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true };
 
-Use filters to narrow results by court, legal area, or date range.
-
-Examples:
-- "patent obviousness test" - finds patent validity cases
-- "unfair dismissal procedure" - finds employment cases
-- "breach of fiduciary duty director" - finds company law cases`,
-
-  {
-    query: z.string()
-      .min(2)
-      .describe('Search terms - legal concepts, party names, or keywords'),
-
-    legal_area: z.enum([
-      'any',
-      'intellectual_property',
-      'commercial',
-      'company',
-      'employment',
-      'property',
-      'family',
-      'criminal',
-      'public_law',
-      'immigration',
-      'personal_injury'
-    ])
-      .default('any')
-      .describe('Filter by area of law'),
-
-    court: z.enum([
-      'any',
-      'supreme_court',
-      'court_of_appeal',
-      'high_court',
-      'crown_court',
-      'tribunals'
-    ])
-      .default('any')
-      .describe('Filter by court level'),
-
-    year_from: z.number()
-      .int()
-      .min(1800)
-      .max(CURRENT_YEAR)
-      .optional()
-      .describe('Earliest decision year'),
-
-    year_to: z.number()
-      .int()
-      .min(1800)
-      .max(CURRENT_YEAR)
-      .optional()
-      .describe('Latest decision year'),
-
-    limit: z.number()
-      .int()
-      .min(1)
-      .max(50)
-      .default(10)
-      .describe('Maximum results to return'),
-
-    page: z.number()
-      .int()
-      .min(1)
-      .default(1)
-      .describe('Page number for pagination. If results seem truncated or date range is not met, try next page.'),
-  },
-
-  async ({ query, legal_area, court, year_from, year_to, limit, page }) => {
-    try {
-      const params: SearchParams = {
-        query,
-        legalArea: legal_area === 'any' ? undefined : legal_area,
-        court: court === 'any' ? undefined : court,
-        yearFrom: year_from,
-        yearTo: year_to,
-        limit,
-        page,
-      };
-
-      const results = await searchCaseLaw(params);
-      const formatted = formatSearchResults(results);
-
-      return {
-        content: [{ type: 'text', text: formatted }]
-      };
-    } catch (error) {
-      return {
-        content: [{
-          type: 'text',
-          text: `Search failed: ${error instanceof Error ? error.message : 'Unknown error'}`
-        }],
-        isError: true
-      };
+  server.registerTool('uklaw_search', {
+    title: 'Search UK judgments',
+    description:
+      'Search court judgments and tribunal decisions on Find Case Law, the National Archives\' official service for England and Wales, ' +
+      'the UK Supreme Court and the Privy Council. Use it to find cases by subject, party, judge, court or year. ' +
+      'If you already have a neutral citation, call uklaw_get_case instead.\n\n' +
+      'Results are in date order, not ranked by relevance, and contain no extracts. Read a judgment with uklaw_get_case before saying what it decided.\n\n' +
+      'Most coverage starts between 2001 and 2003 and has gaps, so no result does not mean no case exists. ' +
+      'It does not hold House of Lords judgments, legislation, Scottish or Northern Irish court judgments, or European and foreign cases.',
+    inputSchema: searchInput,
+    outputSchema: searchOutput,
+    annotations,
+  }, async ({ query, party, judge, court, legal_area, year_from, year_to, sort, limit, page }) => {
+    if (year_from !== undefined && year_to !== undefined && year_from > year_to) {
+      throw new Error(`year_from (${year_from}) is later than year_to (${year_to}). Swap them.`);
     }
-  }
-);
+    const { results, totalAtMost } = await searchJudgments({
+      query, party, judge, courts: selectCourts(court, legal_area), yearFrom: year_from, yearTo: year_to, sort, limit, page,
+    });
 
-// ============================================================================
-// TOOL: uklaw_get_case
-// ============================================================================
-//
-// Retrieves full text of a specific case. For TNA cases, fetches from API.
-//
-// Output includes numbered paragraphs for precise citation.
-// ============================================================================
-
-server.tool(
-  'uklaw_get_case',
-  `Retrieve the full text of a specific UK case.
-
-Accepts either:
-- Neutral citation: "[2007] EWCA Civ 588"
-- Document URI: "ewca/civ/2007/588"
-
-Returns the judgment with numbered paragraphs. Use paragraph numbers
-when citing specific passages, e.g., "as stated at [23]".
-
-For long judgments, use the paragraphs parameter to request a specific
-range (e.g., "1-50" for the first 50 paragraphs).`,
-
-  {
-    citation: z.string()
-      .describe('Neutral citation (e.g., "[2024] UKSC 1") or document URI (e.g., "uksc/2024/1")'),
-
-    paragraphs: z.string()
-      .optional()
-      .describe('Paragraph range to retrieve, e.g., "1-50" or "23-45". Omit for full text.'),
-
-    include_metadata: z.boolean()
-      .default(true)
-      .describe('Include case metadata (judges, date, court)')
-  },
-
-  async ({ citation, paragraphs, include_metadata }) => {
-    try {
-      // Determine if this is a neutral citation or URI
-      const isNeutralCitation = citation.startsWith('[');
-
-      const caseData = isNeutralCitation
-        ? await getCaseByCitation(citation)
-        : await getCaseByUri(citation);
-
-      if (!caseData) {
-        return {
-          content: [{ type: 'text', text: `Case not found: ${citation}` }],
-          isError: true
-        };
-      }
-
-      const formatted = formatCaseContent(caseData, {
-        includeMetadata: include_metadata,
-        paragraphRange: paragraphs,
-      });
-
-      return {
-        content: [{ type: 'text', text: formatted }]
-      };
-    } catch (error) {
-      return {
-        content: [{
-          type: 'text',
-          text: `Failed to retrieve case: ${error instanceof Error ? error.message : 'Unknown error'}`
-        }],
-        isError: true
-      };
+    const notes: string[] = [];
+    if (legal_area !== 'any' && court === 'any') {
+      notes.push(`legal_area "${legal_area}" searched these courts: ${LEGAL_AREA_COURTS[legal_area].join(', ')}.`);
     }
-  }
-);
+    if (results.length === 0) {
+      notes.push(page > 1
+        ? 'There are no results on this page. Go back to an earlier page.'
+        : 'Every word in query must appear in the judgment, so try fewer or different words, or remove a filter. The service does not hold every judgment.');
+    }
+    const output: SearchOutput = {
+      results,
+      total_at_most: totalAtMost,
+      page,
+      next_page: results.length === limit ? page + 1 : null,
+      notes,
+    };
+    return { content: [{ type: 'text', text: formatSearch(output) }], structuredContent: output };
+  });
 
-// ============================================================================
-// START SERVER
-// ============================================================================
+  server.registerTool('uklaw_get_case', {
+    title: 'Read a UK judgment',
+    description:
+      'Read one judgment or tribunal decision from Find Case Law, with the paragraph numbers printed in the judgment. ' +
+      'Use it to check what a case decided, or to quote or cite a paragraph, once you have a neutral citation or a uri from uklaw_search.\n\n' +
+      'Cite a paragraph only by a number shown as [n]. Quoted passages can contain numbers of their own, which belong to the quoted source. ' +
+      'Where judges gave separate judgments, the headings show who wrote each part, including dissents.\n\n' +
+      'Long judgments come in parts of about 32,000 characters. To save reading, use contains to find a passage or paragraphs to read a range.',
+    inputSchema: getCaseInput,
+    annotations,
+  }, async ({ citation, paragraphs, contains, offset, include_metadata }) => {
+    const judgment = await getJudgment(citation);
+    if (!judgment) {
+      throw new Error(
+        `Find Case Law does not hold "${citation}". The case may still exist: coverage starts around 2001 to 2003 and has gaps. ` +
+        'Check the citation, or use uklaw_search with a party name.'
+      );
+    }
+    const text = formatJudgment(judgment, { paragraphs, contains, offset, includeMetadata: include_metadata });
+    const requested = parseNeutralCitation(citation);
+    const held = judgment.citation && parseNeutralCitation(judgment.citation);
+    const corrected = requested && held && citationToPath(requested) !== citationToPath(held)
+      ? `Note: you asked for ${citation}. The judgment with that number is ${judgment.citation}, returned here.\n\n`
+      : '';
+    return { content: [{ type: 'text', text: corrected + text }] };
+  });
 
-async function main() {
-  const transport = new StdioServerTransport();
-  await server.connect(transport);
-  console.error('UK Case Law MCP server running');
+  return server;
 }
 
-main().catch(console.error);
+serveStdio(createServer);
+console.error('UK Case Law MCP server running on stdio');
