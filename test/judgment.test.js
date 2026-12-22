@@ -38,6 +38,11 @@ test('text around emphasis and links keeps its order', () => {
   assert.match(second, /by another person: Baker v Bolton \(1808\) 1 Camp 493 \(Lord Ellenborough\); Admiralty Comrs v SS Amerika \[1917\] AC 38\. This is still/);
 });
 
+test('text that is only a number is read as text', () => {
+  // Version 1 crashed here with "text.trim is not a function".
+  assert.equal(read(judgmentOf('<level><content><p class="Quote">2024</p></content></level>')), '## 2024');
+});
+
 test('numeric entities are decoded', () => {
   assert.match(uksc.blocks.find(b => b.anchor === 'para_2').text, /“in a civil court, the death/);
 });
