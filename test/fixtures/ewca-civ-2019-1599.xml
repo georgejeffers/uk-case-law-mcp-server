@@ -1,0 +1,258 @@
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:uk="https://caselaw.nationalarchives.gov.uk/akn">
+  <judgment name="judgment">
+    <meta>
+      <identification source="#tna">
+	<FRBRWork>
+	  <FRBRthis value="https://caselaw.nationalarchives.gov.uk/id/ewca/civ/2019/1599"/>
+	  <FRBRuri value="https://caselaw.nationalarchives.gov.uk/id/ewca/civ/2019/1599"/>
+	  <FRBRdate date="2019-10-02" name="judgment"/>
+	  <FRBRauthor href="#ewca-civil"/>
+	  <FRBRcountry value="GB-UKM"/>
+	  <FRBRnumber value="1599"/>
+	  <FRBRname value="Lloyd v Google LLC"/>
+	</FRBRWork>
+	<FRBRExpression>
+	  <FRBRthis value="https://caselaw.nationalarchives.gov.uk/ewca/civ/2019/1599"/>
+	  <FRBRuri value="https://caselaw.nationalarchives.gov.uk/ewca/civ/2019/1599"/>
+	  <FRBRdate date="2019-10-02" name="judgment"/>
+	  <FRBRauthor href="#ewca-civil"/>
+	  <FRBRlanguage language="eng"/>
+	</FRBRExpression>
+	<FRBRManifestation>
+	  <FRBRthis value="https://caselaw.nationalarchives.gov.uk/ewca/civ/2019/1599/data.xml"/>
+	  <FRBRuri value="https://caselaw.nationalarchives.gov.uk/ewca/civ/2019/1599/data.xml"/>
+	  <FRBRdate date="2024-11-07T19:13:35" name="transform"/>
+	  <FRBRdate date="2024-11-25T08:54:10" name="tna-enriched"/>
+	  <FRBRauthor href="#tna"/>
+	  <FRBRformat value="application/xml"/>
+	</FRBRManifestation>
+      </identification>
+      <lifecycle source="#">
+	<eventRef date="2019-10-02" refersTo="#judgment" source="#"/>
+      </lifecycle>
+      <references source="#tna">
+	<TLCOrganization eId="ewca-civil" href="https://www.gov.uk/courts-tribunals/court-of-appeal-civil-division" shortForm="Court of Appeal Criminal Division" showAs="The Court of Appeal of England and Wales (Civil Division)"/>
+	<TLCOrganization eId="tna" href="https://www.nationalarchives.gov.uk/" showAs="The National Archives"/>
+	<TLCEvent eId="judgment" href="#" showAs="judgment"/>
+	<TLCPerson eId="richard-lloyd" href="" showAs="RICHARD LLOYD"/>
+	<TLCPerson eId="google-llc" href="" showAs="GOOGLE LLC"/>
+	<TLCRole eId="appellant" href="" showAs="Appellant"/>
+	<TLCRole eId="respondent" href="" showAs="Respondent"/>
+      </references>
+      <proprietary source="#">
+	<uk:court>EWCA-Civil</uk:court>
+	<uk:year>2019</uk:year>
+	<uk:number>1599</uk:number>
+	<uk:cite>[2019] EWCA Civ 1599</uk:cite>
+	<uk:parser>0.26.10</uk:parser>
+	<uk:hash>d1c3b7140a84b0a91c073ad5d31532efadde352ee494e8bed7675bfd0e8d5fd1</uk:hash>
+	<uk:tna-enrichment-engine>6.0.2</uk:tna-enrichment-engine>
+      </proprietary>
+      
+    </meta>
+    <header>
+      <p><img src="image1.jpg"/></p>
+      <p class="Heading1">Appeal Ref: A2/2018/2769<span/>Case No: HQ17M01913</p>
+      <p><span style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">Neutral Citation Number: </span><neutralCitation style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">[2019] EWCA Civ 1599</neutralCitation></p>
+      <p><courtType refersTo="#ewca-civil" style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">IN THE COURT OF APPEAL (CIVIL DIVISION)</courtType></p>
+      <p><span style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">ON APPEAL FROM THE HIGH COURT OF JUSTICE</span></p>
+      <p><span style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">QUEENS&#8217; BENCH DIVISION</span></p>
+      <p><span style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">MEDIA AND COMMUNICATIONS LIST</span></p>
+      <p><span style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">The Honourable Mr Justice Warby</span></p>
+      <p><span style="text-decoration-line:underline;text-decoration-style:solid">Royal Courts of Justice</span><span/><span style="text-decoration-line:underline;text-decoration-style:solid">Strand, London, WC2A 2LL</span></p>
+      <p class="Heading1">Date: <docDate date="2019-10-02" refersTo="#judgment">02/10/2019</docDate></p>
+      <p><span style="font-weight:bold">Before: </span></p>
+      <p><span style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">DAME VICTORIA SHARP, PRESIDENT OF THE QUEEN&#8217;S BENCH DIVISION</span><span style="font-weight:bold"/><span style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">SIR GEOFFREY VOS, CHANCELLOR OF THE HIGH COURT</span></p>
+      <p>and </p>
+      <p><span style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">LORD JUSTICE DAVIS</span></p>
+      <p><span style="font-weight:bold">Between: </span></p>
+      <p><party as="#appellant" refersTo="#richard-lloyd" style="font-weight:bold">RICHARD LLOYD </party></p>
+      <p><role refersTo="#appellant" style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">Claimant/Appellant</role></p>
+      <p><span style="font-weight:bold">and </span></p>
+      <p><party as="#respondent" refersTo="#google-llc" style="font-weight:bold">GOOGLE LLC </party></p>
+      <p><role refersTo="#respondent" style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">Defendant/Respondent</role></p>
+      <blockContainer>
+	<num>-</num>
+	<p>- - - - - - - - - - - - - - - - - - - - </p>
+      </blockContainer>
+      <p><span style="font-weight:bold">Mr Hugh Tomlinson QC</span>, <span style="font-weight:bold">Mr Oliver Campbell QC and Ms Victoria Wakefield QC </span>(instructed by <span style="font-weight:bold">Mishcon de Reya LLP</span>) for the<span style="font-weight:bold"> Appellant </span></p>
+      <p><span style="font-weight:bold">Mr Antony White QC </span>and<span style="font-weight:bold"> Mr Edward Craven </span>(instructed by <span style="font-weight:bold">Pinsent Masons LLP</span>)<span style="font-weight:bold"/>for the <span style="font-weight:bold">Respondent</span></p>
+      <p>Hearing dates: 16<span style="vertical-align:super;font-size:smaller">th</span> and 17<span style="vertical-align:super;font-size:smaller">th</span> July 2019 </p>
+      <blockContainer>
+	<num>-</num>
+	<p>- - - - - - - - - - - - - - - - - - - - </p>
+      </blockContainer>
+      <p class="Heading1"><span style="font-weight:bold;text-decoration-line:none;font-size:18pt">Approved Judgment </span></p>
+    </header>
+    <judgmentBody><decision>
+<level eId="lvl_1">
+	  <content>
+	    <p><span style="font-weight:bold">Sir Geoffrey Vos C:</span></p>
+	    <p><span style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">Introduction</span></p>
+	  </content>
+	</level>
+<paragraph eId="para_1">
+	  <num>1.</num>
+	  <content>
+	    <p>The claimant, Mr Richard Lloyd (&#8220;Mr Lloyd&#8221;), is a champion of consumer protection.  This action seeks damages against Google LLC, the defendant, a Delaware corporation (&#8220;Google&#8221;).  Mr Lloyd makes the claim on behalf of a class of more than 4 million Apple iPhone users.  It is alleged that Google secretly tracked some of their internet activity, for commercial purposes, between 9<span style="vertical-align:super;font-size:smaller">th</span> August 2011 and 15<span style="vertical-align:super;font-size:smaller">th</span> February 2012.   </p>
+	  </content>
+	</paragraph>
+<paragraph eId="para_23">
+	  <num>23.</num>
+	  <intro>
+	    <p>Section 14(4) of the DPA provided as follows: </p>
+	    <block name="embeddedStructure"><embeddedStructure>
+		<level>
+		  <content>
+		    <p>&#8220;If a court is satisfied on the application of a data subject&#8212; </p>
+		  </content>
+		</level>
+		<paragraph>
+		  <num>(a)</num>
+		  <content>
+		    <p>that he has suffered damage by reason of any contravention by a data controller of any of the requirements of <ref href="http://www.legislation.gov.uk/id/ukpga/1998/29" uk:canonical="1998 c. 29" uk:origin="TNA" uk:type="legislation">this Act</ref> in respect of any personal data, in circumstances entitling him to compensation under <ref href="http://www.legislation.gov.uk/id/ukpga/1998/29/section/13" uk:canonical="" uk:origin="TNA" uk:type="legislation">section 13</ref>, and </p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(b)</num>
+		  <content>
+		    <p>that there is a substantial risk of further contravention in respect of those data in such circumstances, </p>
+		  </content>
+		</paragraph>
+		<level>
+		  <content>
+		    <p>the court may order the rectification, blocking, erasure or destruction of any of those data&#8221;. </p>
+		  </content>
+		</level>
+	      </embeddedStructure></block>
+	  </intro>
+	  <subparagraph>
+	    <content>
+	      <p class="Heading2">The CPR </p>
+	    </content>
+	  </subparagraph>
+	  <subparagraph>
+	    <num>24.</num>
+	    <content>
+	      <p>CPR Part 19.6 provides as follows:- </p>
+	      <block name="embeddedStructure"><embeddedStructure>
+		  <paragraph>
+		    <num>&#8220;(1)</num>
+		    <intro>
+		      <p>Where more than one person has the same interest in a claim &#8211; </p>
+		    </intro>
+		    <subparagraph>
+		      <num>(a)</num>
+		      <content>
+			<p>the claim may be begun; or </p>
+		      </content>
+		    </subparagraph>
+		    <subparagraph>
+		      <num>(b)</num>
+		      <content>
+			<p>the court may order that the claim be continued, </p>
+		      </content>
+		    </subparagraph>
+		    <subparagraph>
+		      <content>
+			<p>by or against one or more of the persons who have the same interest as representatives of any other persons who have that interest. </p>
+		      </content>
+		    </subparagraph>
+		  </paragraph>
+		  <paragraph>
+		    <num>(2)</num>
+		    <content>
+		      <p>The court may direct that a person may not act as a </p>
+		    </content>
+		  </paragraph>
+		  <level>
+		    <content>
+		      <p>representative. </p>
+		    </content>
+		  </level>
+		  <paragraph>
+		    <num>(3)</num>
+		    <content>
+		      <p>Any party may apply to the court for an order under paragraph (2). </p>
+		    </content>
+		  </paragraph>
+		  <paragraph>
+		    <num>(4)</num>
+		    <intro>
+		      <p>Unless the court otherwise directs any judgment or order given in a claim in which a party is acting as a representative under this rule &#8211; </p>
+		    </intro>
+		    <subparagraph>
+		      <num>(a)</num>
+		      <content>
+			<p>is binding on all persons represented in the claim; but </p>
+		      </content>
+		    </subparagraph>
+		    <subparagraph>
+		      <num>(b)</num>
+		      <content>
+			<p>may only be enforced by or against a person who is not a party to the claim with the permission of the court&#8221;. </p>
+		      </content>
+		    </subparagraph>
+		  </paragraph>
+		</embeddedStructure></block>
+	    </content>
+	  </subparagraph>
+	</paragraph>
+<level eId="lvl_5">
+	  <content>
+	    <p><span style="text-decoration-line:underline;text-decoration-style:solid">The judge&#8217;s reasoning</span></p>
+	  </content>
+	</level>
+<paragraph eId="para_25">
+	  <num>25.</num>
+	  <intro>
+	    <p>The judge provided an uncontroversial summary of the principles governing service of tort claims outside the jurisdiction.<authorialNote class="footnote" marker="3">
+		<p class="footnotedescription"> The judge cited Altimo Holdings and Investment Ltd v. Kyrgyz Mobil Tel Ltd <ref href="#" uk:canonical="[2012] 1 WLR 1804" uk:isNeutral="false" uk:origin="TNA" uk:type="case" uk:year="2012">[2012] 1 WLR 1804</ref> at [71], VTB Capital Plc v. Nutritek International Corp <ref href="https://caselaw.nationalarchives.gov.uk/ewca/civ/2012/808" uk:canonical="[2012] EWCA Civ 808" uk:isNeutral="true" uk:origin="TNA" uk:type="case" uk:year="2012">[2012] EWCA Civ 808</ref> <ref href="#" uk:canonical="[2012] 2 Lloyd's Rep 313" uk:isNeutral="false" uk:origin="TNA" uk:type="case" uk:year="2012">[2012] 2 Lloyd's Rep 313</ref> at [99 - 101], and Vidal-Hall at [7]. </p>
+	      </authorialNote>  He said that the claimant must establish that the claim has a reasonable prospect of success (CPR Part 6.37(1)(b)), there is a good arguable case that each claim advanced falls within one of the jurisdictional gateways in paragraph 3.1 of CPR PD 6B, and England is clearly or distinctly the appropriate place to try the claim (CPR Part 6.37(3)).  The only gateway that required consideration was paragraph 3.1(9) of PD 6B, which related to &#8220;[a] claim </p>
+	  </intro>
+	  <subparagraph>
+	    <content>
+	      <p>&#8230; in tort where &#8211; (a) damage was sustained within the jurisdiction; or (b) the damage was sustained from an act committed within the jurisdiction&#8221;. </p>
+	    </content>
+	  </subparagraph>
+	</paragraph>
+<paragraph eId="para_54">
+	  <num>54.</num>
+	  <content>
+	    <p>Mr White&#8217;s third point supports the judge&#8217;s central reasoning on Gulati, namely that it had not approved the award of damages for the &#8220;abstract fact that a person has had their personal information misused&#8221;.  Instead, Gulati had held that damages for MPI could be awarded in the absence of material loss or distress where the breach of privacy had a significant or material adverse effect on the claimant&#8217;s valuable right to choose how, when and to whom their significant personal information was disclosed.  Gulati was decided on exceptional facts, which were not comparable to those before this court.<authorialNote class="footnote" marker="15">
+		<p class="footnotedescription"> See [69]-[71] of the judgment. </p>
+		<p class="footnotedescription"><span/></p>
+	      </authorialNote>  This is, in my judgment, a misinterpretation of the court&#8217;s decision.  Lord </p>
+	  </content>
+	</paragraph>
+<paragraph eId="para_90">
+	  <num>90.</num>
+	  <content>
+	    <p>I would, therefore, allow the appeal, and make an order granting Mr Lloyd permission to serve the proceedings on Google outside the jurisdiction of the court. </p>
+	  </content>
+	</paragraph>
+<level eId="lvl_12">
+	  <content>
+	    <p><span style="font-weight:bold">Lord Justice Davis: </span></p>
+	  </content>
+	</level>
+<paragraph eId="para_91">
+	  <num>91.</num>
+	  <content>
+	    <p>I agree. </p>
+	  </content>
+	</paragraph>
+<level eId="lvl_13">
+	  <content>
+	    <p><span style="font-weight:bold">Dame Victoria Sharp P: </span></p>
+	  </content>
+	</level>
+<paragraph eId="para_92">
+	  <num>92.</num>
+	  <content>
+	    <p>I also agree. </p>
+	  </content>
+	</paragraph>
+</decision></judgmentBody>
+</judgment>
+</akomaNtoso>

@@ -1,0 +1,52 @@
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:uk="https://caselaw.nationalarchives.gov.uk/akn">
+  <judgment name="decision">
+    <meta>
+      <identification source="#tna">
+	<FRBRWork>
+	  <FRBRthis value=""/>
+	  <FRBRuri value=""/>
+	  <FRBRdate date="2026-10-19" name="decision"/>
+	  <FRBRauthor href="#siac"/>
+	  <FRBRcountry value="GB-UKM"/>
+	  <FRBRname value="J4 v The Secretary of State for the Home Department"/>
+	</FRBRWork>
+	<FRBRExpression>
+	  <FRBRthis value=""/>
+	  <FRBRuri value=""/>
+	  <FRBRdate date="2026-10-19" name="decision"/>
+	  <FRBRauthor href="#siac"/>
+	  <FRBRlanguage language="eng"/>
+	</FRBRExpression>
+	<FRBRManifestation>
+	  <FRBRthis value=""/>
+	  <FRBRuri value=""/>
+	  <FRBRdate date="2026-10-19T10:21:42" name="transform"/>
+	  <FRBRauthor href="#tna"/>
+	  <FRBRformat value="application/xml"/>
+	</FRBRManifestation>
+      </identification>
+      <lifecycle source="#">
+	<eventRef date="2026-10-19" refersTo="#decision" source="#"/>
+      </lifecycle>
+      <references source="#tna">
+	<TLCOrganization eId="tna" href="https://www.nationalarchives.gov.uk/" showAs="The National Archives"/>
+	<TLCOrganization eId="siac" href="https://www.gov.uk/guidance/appeal-to-the-special-immigration-appeals-commission" showAs="Special Immigration Appeals Commission"/>
+	<TLCEvent eId="decision" href="#" showAs="decision"/>
+      </references>
+      <proprietary source="#">
+	<uk:court>SIAC</uk:court>
+	<uk:year>2026</uk:year>
+	<uk:caseNumber>SC/218/2024</uk:caseNumber>
+	<uk:party role="Respondent">The Secretary of State for the Home Department</uk:party>
+	<uk:party role="Appellant">J4</uk:party>
+	<uk:sourceFormat>application/pdf</uk:sourceFormat>
+      </proprietary>
+    </meta>
+    <header/>
+    <judgmentBody>
+      <decision>
+	<p/>
+      </decision>
+    </judgmentBody>
+  </judgment>
+</akomaNtoso>

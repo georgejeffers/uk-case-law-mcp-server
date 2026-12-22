@@ -1,38 +1,57 @@
 {
-  "name": "uk-case-law-mcp",
-  "version": "1.0.0",
-  "description": "Model Context Protocol (MCP) server for searching UK case law via The National Archives API",
-  "module": "src/server.ts",
-  "main": "src/server.ts",
+  "name": "uk-case-law-mcp-server",
+  "version": "2.0.0",
+  "description": "MCP server for finding UK court judgments and tribunal decisions on the National Archives' Find Case Law service and reading them by numbered paragraph",
+  "mcpName": "io.github.georgejeffers/uk-case-law-mcp-server",
   "type": "module",
   "license": "PolyForm-Noncommercial-1.0.0",
   "author": "George Jefferson",
   "repository": {
     "type": "git",
-    "url": "https://github.com/georgejeffers/uk-case-law-mcp-server"
+    "url": "git+https://github.com/georgejeffers/uk-case-law-mcp-server.git"
+  },
+  "homepage": "https://github.com/georgejeffers/uk-case-law-mcp-server#readme",
+  "bugs": {
+    "url": "https://github.com/georgejeffers/uk-case-law-mcp-server/issues"
   },
   "keywords": [
     "mcp",
+    "mcp-server",
     "model-context-protocol",
-    "claude",
-    "legal",
+    "uk-case-law",
     "case-law",
-    "uk-law",
-    "national-archives"
+    "legal-research",
+    "judgments",
+    "neutral-citation",
+    "national-archives",
+    "find-case-law"
   ],
-  "scripts": {
-    "start": "bun run src/server.ts",
-    "dev": "bun --watch run src/server.ts",
-    "test": "bun run src/test.ts",
-    "typecheck": "tsc --noEmit"
+  "bin": {
+    "uk-case-law-mcp-server": "dist/server.js"
   },
-  "devDependencies": {
-    "@types/bun": "latest",
-    "typescript": "^5.7.0"
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test test/*.test.js",
+    "test:live": "npm run build && node --test test/live/*.test.js"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.25.1",
-    "fast-xml-parser": "^5.3.3",
-    "zod": "^4.2.1"
+    "@modelcontextprotocol/server": "^2.6.0",
+    "fast-xml-parser": "^5.12.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^7.1.2"
   }
 }

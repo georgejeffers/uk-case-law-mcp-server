@@ -1,0 +1,193 @@
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:uk="https://caselaw.nationalarchives.gov.uk/akn">
+  <judgment name="judgment">
+    <meta>
+      <identification source="#tna">
+	<FRBRWork>
+	  <FRBRthis value="https://caselaw.nationalarchives.gov.uk/id/uksc/2024/1"/>
+	  <FRBRuri value="https://caselaw.nationalarchives.gov.uk/id/uksc/2024/1"/>
+	  <FRBRdate date="2024-01-11" name="judgment"/>
+	  <FRBRauthor href="#uksc"/>
+	  <FRBRcountry value="GB-UKM"/>
+	  <FRBRnumber value="1"/>
+	  <FRBRname value="Paul and another v Royal Wolverhampton NHS Trust"/>
+	</FRBRWork>
+	<FRBRExpression>
+	  <FRBRthis value="https://caselaw.nationalarchives.gov.uk/uksc/2024/1"/>
+	  <FRBRuri value="https://caselaw.nationalarchives.gov.uk/uksc/2024/1"/>
+	  <FRBRdate date="2024-01-11" name="judgment"/>
+	  <FRBRauthor href="#uksc"/>
+	  <FRBRlanguage language="eng"/>
+	</FRBRExpression>
+	<FRBRManifestation>
+	  <FRBRthis value="https://caselaw.nationalarchives.gov.uk/uksc/2024/1/data.xml"/>
+	  <FRBRuri value="https://caselaw.nationalarchives.gov.uk/uksc/2024/1/data.xml"/>
+	  <FRBRdate date="2024-11-10T04:15:51" name="transform"/>
+	  <FRBRdate date="2024-11-17T19:49:46" name="tna-enriched"/>
+	  <FRBRauthor href="#tna"/>
+	  <FRBRformat value="application/xml"/>
+	</FRBRManifestation>
+      </identification>
+      <lifecycle source="#">
+	<eventRef date="2024-01-11" refersTo="#judgment" source="#"/>
+      </lifecycle>
+      <references source="#tna">
+	<TLCOrganization eId="uksc" href="https://www.supremecourt.uk/" showAs="The Supreme Court"/>
+	<TLCOrganization eId="tna" href="https://www.nationalarchives.gov.uk/" showAs="The National Archives"/>
+	<TLCEvent eId="judgment" href="#" showAs="judgment"/>
+	<TLCPerson eId="paul-and-another" href="" showAs="Paul and another"/>
+	<TLCPerson eId="royal-wolverhampton-nhs-trust" href="" showAs="Royal Wolverhampton NHS Trust"/>
+	<TLCRole eId="appellant" href="" showAs="Appellant"/>
+	<TLCRole eId="respondent" href="" showAs="Respondent"/>
+	<TLCPerson eId="judge-lord-briggs" href="/judge-lord-briggs" showAs="Lord Briggs"/>
+	<TLCPerson eId="judge-lord-sales" href="/judge-lord-sales" showAs="Lord Sales"/>
+	<TLCPerson eId="judge-lord-leggatt" href="/judge-lord-leggatt" showAs="Lord Leggatt"/>
+	<TLCPerson eId="judge-lord-burrows" href="/judge-lord-burrows" showAs="Lord Burrows"/>
+	<TLCPerson eId="judge-lady-rose" href="/judge-lady-rose" showAs="Lady Rose"/>
+	<TLCPerson eId="judge-lord-richards" href="/judge-lord-richards" showAs="Lord Richards"/>
+      </references>
+      <proprietary source="#">
+	<uk:court>UKSC</uk:court>
+	<uk:year>2024</uk:year>
+	<uk:number>1</uk:number>
+	<uk:cite>[2024] UKSC 1</uk:cite>
+	<uk:parser>0.26.10</uk:parser>
+	<uk:hash>1e273f2cd657e3fe64e5730f7bf38f44d7c61f453689f7999c2fa5ff72bfa27c</uk:hash>
+	<uk:tna-enrichment-engine>6.0.2</uk:tna-enrichment-engine>
+      </proprietary>
+      
+    </meta>
+    <header>
+      <p class="JudgmentReferences"><img src="image1.png"/></p>
+      <p class="JudgmentReferences">Hilary Term<span/><br/><neutralCitation>[2024] UKSC 1</neutralCitation><br/>On appeal from: <ref href="https://caselaw.nationalarchives.gov.uk/ewca/civ/2022/12" uk:canonical="[2022] EWCA Civ 12" uk:isNeutral="true" uk:origin="parser" uk:type="case">[2022] EWCA Civ 12</ref></p>
+      <p class="JudgmentTitle">JUDGMENT</p>
+      <p class="JudgmentJudges"><party as="#appellant" refersTo="#paul-and-another">Paul and another</party> (<role refersTo="#appellant">Appellants</role>) v<span/><party as="#respondent" refersTo="#royal-wolverhampton-nhs-trust">Royal Wolverhampton NHS Trust</party> (<role refersTo="#respondent">Respondent</role>)<br/><br/>Polmear and another (Appellants) v Royal Cornwall Hospitals NHS Trust (Respondent)</p>
+      <p class="JudgmentJudges">Purchase (Appellant) v Ahmed (Respondent)</p>
+      <p class="JudgmentJudges">before<br/><br/><judge refersTo="#judge-lord-briggs">Lord Briggs</judge><br/><judge refersTo="#judge-lord-sales">Lord Sales</judge><br/><judge refersTo="#judge-lord-leggatt">Lord Leggatt</judge><br/><judge refersTo="#judge-lord-burrows">Lord Burrows</judge><br/><judge refersTo="#judge-lady-rose">Lady Rose</judge><br/><judge refersTo="#judge-lord-richards">Lord Richards</judge></p>
+      <p class="JudgmentJudges">Lord Carloway</p>
+      <p class="JudgmentJudges">JUDGMENT GIVEN ON<br/><docDate date="2024-01-11" refersTo="#judgment">11 January 2024</docDate><br/><br/>Heard on 16, 17 and 18 May 2023</p>
+      <p>Appellant - Paul<br/>Robert Weir KC</p>
+      <p>Laura Johnson KC</p>
+      <p class="JudgmentAppRespInt">(Instructed by Shoosmiths LLP (Birmingham))</p>
+      <p>Appellant - Polmear<br/>Henry Pitchers KC</p>
+      <p>Oliver May<br/>(Instructed by Wolferstans LLP (Plymouth))</p>
+      <p>Appellant - Purchase<br/>David Tyack KC</p>
+      <p>Esther Gamble</p>
+      <p class="JudgmentAppRespInt">(Instructed by Talbots Law Ltd (Stourbridge))</p>
+      <p>Respondents<br/>Simeon Maskrey KC</p>
+      <p>Charles Bagot KC</p>
+      <p>Charlotte Jones</p>
+      <p class="JudgmentAppRespInt">(Instructed by Browne Jacobson LLP (Birmingham) and Bevan Brittan LLP (Bristol))</p>
+    </header>
+    <judgmentBody>
+<decision>
+<level class="author">
+	  <content>
+	    <p class="NewSpeech">lord leggatt and lady rose (with whom Lord Briggs, Lord Sales and Lord Richards agree): </p>
+	  </content>
+	</level>
+<paragraph eId="para_1">
+	  <num>1.</num>
+	  <content>
+	    <p class="ParaHeading1">Introduction</p>
+	  </content>
+	</paragraph>
+<paragraph eId="lvl_1">
+	  <num>1.</num>
+	  <content>
+	    <p class="ParaApprovedLevel1">We all die and, when we do, the fact or manner of our deaths may cause harm to other people. Often such harm is readily foreseeable. We all know that the death of someone&#8217;s child, or of their partner, or of a young child&#8217;s parent, will cause grief and suffering and can have prolonged and profound effects on physical and mental health. Death may also have damaging, even ruinous, financial consequences for family members or others who were dependent economically on the deceased. </p>
+	  </content>
+	</paragraph>
+<paragraph eId="para_2">
+	  <num>2.</num>
+	  <content>
+	    <p class="ParaApprovedLevel1">Under the common law the rule was that &#8220;in a civil court, the death of a human being could not be complained of as an injury&#8221; by another person: Baker v Bolton (1808) 1 Camp 493 (Lord Ellenborough); Admiralty Comrs v SS Amerika<span> <ref href="#" uk:canonical="[1917] AC 38" uk:isNeutral="false" uk:origin="TNA" uk:type="case" uk:year="1917">[1917] AC 38</ref>. This is still the general rule. The same rule applies where the victim does not die but is severely injured. Essentially, the common law does not recognise one person as having any legally compensable interest in the physical well-being of another. The law affords compensation to the victim but not to others who suffer harm in consequence of the victim&#8217;s injuries or death, however severely affected they may be: see eg </span>D v East Berkshire Community Health NHS Trust<span> <ref href="https://caselaw.nationalarchives.gov.uk/ukhl/2005/23" uk:canonical="[2005] UKHL 23" uk:isNeutral="true" uk:origin="TNA" uk:type="case" uk:year="2005">[2005] UKHL 23</ref>, <ref href="#" uk:canonical="[2005] 2 AC 373" uk:isNeutral="false" uk:origin="TNA" uk:type="case" uk:year="2005">[2005] 2 AC 373</ref>, paras 102-105. </span></p>
+	  </content>
+	</paragraph>
+<paragraph eId="para_3">
+	  <num>3.</num>
+	  <content>
+	    <p class="ParaApprovedLevel1"><span>There is a statutory exception, introduced by <ref href="http://www.legislation.gov.uk/id/ukpga/Vict/9-10/93" uk:canonical="1846 (9 &amp; 10 Vict.) c. 93" uk:origin="TNA" uk:type="legislation">the Fatal Accidents Act 1846</ref> (9 &amp; 19 Vict c 93) and now contained in the <ref href="http://www.legislation.gov.uk/id/ukpga/1976/30" uk:canonical="1976 c. 30" uk:origin="TNA" uk:type="legislation">Fatal Accidents Act 1976</ref>, which gives certain dependants of a person whose death is caused by a wrongful act, neglect or default the right to sue and recover damages from the person who (if death had not ensued) would have been liable to the deceased. Originally such damages were only recoverable to compensate dependants for financial loss resulting from the death. Since 1991, when a new provision was added to <ref href="http://www.legislation.gov.uk/id/ukpga/1976/30" uk:canonical="1976 c. 30" uk:origin="TNA" uk:type="legislation">the 1976 Act</ref>, a spouse or partner or parents (if the child was an unmarried minor) of the deceased can recover damages for bereavement whether or not they were dependent on the deceased; but these damages are limited to a fixed sum (currently &#163;15,120). No remedy under <ref href="http://www.legislation.gov.uk/id/ukpga/1976/30" uk:canonical="1976 c. 30" uk:origin="TNA" uk:type="legislation">that Act</ref> is otherwise available for physical or psychological harm caused to relatives or others by the death. </span></p>
+	  </content>
+	</paragraph>
+<paragraph eId="para_4">
+	  <num>4.</num>
+	  <content>
+	    <p class="ParaApprovedLevel1">There is a further limited category of cases, recognised by the common law, in which damages may be recovered for personal injury consequent on the death or injury of another person. In these cases, it is not the death or injury of that person itself or the defendant&#8217;s responsibility for it which gives rise to the claim but the fact that the claimant has witnessed the wrongful death or injury (or threat of such death or injury) to someone they love. The scope of this category of cases is the subject of these appeals, and we will need to consider it in detail. But it certainly includes cases where the claimant suffers personal injury (typically, but not limited to, psychiatric illness) as a result of witnessing an accident in which a close relative is killed or injured (or put in peril of death or injury) as a result of the defendant&#8217;s negligent act or omission. </p>
+	  </content>
+	</paragraph>
+<paragraph eId="para_5">
+	  <num>5.</num>
+	  <content>
+	    <p class="ParaApprovedLevel1">The key issue raised by these appeals is whether this exceptional category of case includes - or can and should be extended to include - cases where the claimant&#8217;s injury is caused by witnessing the death or injury of a close relative, not in an accident, but from a medical condition which the defendant has negligently failed to diagnose and treat. </p>
+	  </content>
+	</paragraph>
+<paragraph eId="para_6">
+	  <num>6.</num>
+	  <content>
+	    <p class="ParaApprovedLevel1">Each of the three cases under appeal involves such a claim. In two of the cases (Paul and Polmear), the claimants were present when their father (in the case of Paul) or their young daughter (in the case of Polmear) died in shocking circumstances. In the third case (Purchase), the claimant came upon her daughter in such circumstances a few minutes after her death. In each case it is the claimants&#8217; case that the death was caused by the negligence of the defendant doctor or health authority in failing to diagnose and treat a life-threatening medical condition from which the deceased was suffering. The claimants contend that the defendant is not only responsible for the death of the person whose life was lost but is also liable to compensate them for psychiatric illness caused by their experience of witnessing the death (or its immediate aftermath). </p>
+	  </content>
+	</paragraph>
+<paragraph eId="para_7">
+	  <num>7.</num>
+	  <content>
+	    <p class="ParaApprovedLevel1">In each case the defendant has applied to strike out the claim on the ground that as a matter of law it cannot succeed. The question on these appeals is whether that is so or not. </p>
+	  </content>
+	</paragraph>
+<paragraph eId="lvl_2">
+	  <num>2.</num>
+	  <content>
+	    <p class="ParaHeading1">The facts</p>
+	  </content>
+	</paragraph>
+<paragraph eId="para_8">
+	  <num>8.</num>
+	  <content>
+	    <p class="ParaApprovedLevel1">We will summarise shortly the material facts alleged by the claimants in their particulars of claim in each case. No facts have yet been proved by evidence in court. But for the purpose of deciding whether the claims are capable in law of succeeding it is necessary to assume that the facts alleged, in so far as they are not admitted, will be proved to be true. </p>
+	  </content>
+	</paragraph>
+<paragraph eId="para_45">
+	  <num>45.</num>
+	  <content>
+	    <p class="ParaApprovedLevel1">The members of the House of Lords were substantially agreed about what those requirements were. Lord Steyn stated them, at p 496D-E, as being:</p>
+	    <block name="embeddedStructure"><embeddedStructure>
+		<paragraph>
+		  <num>&#8220;(i)</num>
+		  <content>
+		    <p class="Quote">that [the claimant] had a close tie of love and affection with the person killed, injured or imperilled; (ii) that he was close to the incident in time and space; (iii) that he directly perceived the incident rather than, for example, hearing about it from a third person.&#8221; </p>
+		  </content>
+		</paragraph>
+	      </embeddedStructure></block>
+	    <p class="ParaNoNumber">Lord Hoffmann summarised the requirements, at p 502G-H, in very similar terms as follows: </p>
+	    <block name="embeddedStructure"><embeddedStructure>
+		<paragraph>
+		  <num>&#8220;(1)</num>
+		  <content>
+		    <p class="Quote">The plaintiff must have close ties of love and affection with the victim. Such ties may be presumed in some cases (e.g. spouses, parent and child) but must otherwise be established by evidence. (2) The plaintiff must have been present at the accident or its immediate aftermath. (3) The psychiatric injury must have been caused by direct perception of the accident or its immediate aftermath and not upon hearing about it from someone else.&#8221; </p>
+		  </content>
+		</paragraph>
+	      </embeddedStructure></block>
+	    <p class="ParaNoNumber">Lord Goff of Chieveley gave a similar summary of the requirements (p 472E). Lord Griffiths adopted Lord Hoffmann&#8217;s summary (p 462G-H), and Lord Browne-Wilkinson agreed with the speeches of both Lord Steyn and Lord Hoffmann (p 462B-C). </p>
+	  </content>
+	</paragraph>
+</decision><decision>
+<level class="author">
+	  <content>
+	    <p class="NewSpeech">lord Burrows (dissenting): </p>
+	  </content>
+	</level>
+<paragraph eId="para_144">
+	  <num>144.</num>
+	  <content>
+	    <p class="ParaApprovedLevel1">The common law has struggled to deal satisfactorily with negligently caused &#8220;pure&#8221; psychiatric illness (that is, psychiatric illness that is not consequential on physical injury to the claimant). In the context of secondary victims &#8211; who can be regarded, generally speaking, as those who suffer psychiatric illness as a result of another&#8217;s death or injury or imperilment &#8211; the tort of negligence draws distinctions that are difficult to defend. It is arguable that the only truly principled solution, which would avoid any arbitrary line drawing, would be to impose a duty of care where, in general terms, it was reasonably foreseeable that psychiatric illness would be caused to the secondary victim (as a person of reasonable fortitude). But policy concerns, in particular the fear of opening the floodgates of litigation, mean that adoption of that principled solution would constitute a radical and giant leap forward for the common law. For that reason, at the present stage of development, that solution is not a realistic option open to the courts. </p>
+	  </content>
+	</paragraph>
+<paragraph eId="para_145">
+	  <num>145.</num>
+	  <content>
+	    <p class="ParaApprovedLevel1">The Law Commission of England and Wales looked at this area over 25 years ago. In its report, Liability for Psychiatric Illness Law Com No 249 (1998) (and I should declare that I was the Law Commissioner in charge of that project), the Law Commission recommended legislative reform. In essence, the recommendation was that, in addition to reasonable foreseeability of psychiatric illness (to a person of reasonable fortitude), the requirement would be retained that the secondary victim must have a close tie of love and affection to the primary victim (thereby, it was argued, avoiding opening the floodgates of litigation). But the other main restrictive common law requirements (closeness in time and space to the event, perception through one&#8217;s own unaided senses, and the need for the event to be shocking) would be abandoned under the proposed legislation. </p>
+	  </content>
+	</paragraph>
+</decision>
+</judgmentBody>
+</judgment>
+</akomaNtoso>

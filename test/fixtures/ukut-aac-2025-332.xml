@@ -1,0 +1,482 @@
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:uk="https://caselaw.nationalarchives.gov.uk/akn">
+  <judgment name="decision">
+    <meta>
+      <identification source="#tna">
+	<FRBRWork>
+	  <FRBRthis value="https://caselaw.nationalarchives.gov.uk/id/ukut/aac/2025/332"/>
+	  <FRBRuri value="https://caselaw.nationalarchives.gov.uk/id/ukut/aac/2025/332"/>
+	  <FRBRdate date="2025-10-06" name="decision"/>
+	  <FRBRauthor href="#ukut-aac"/>
+	  <FRBRcountry value="GB-UKM"/>
+	  <FRBRnumber value="332"/>
+	  <FRBRname value="TR &amp; Anor v Secretary of State for Work and Pensions (ESA)"/>
+	</FRBRWork>
+	<FRBRExpression>
+	  <FRBRthis value="https://caselaw.nationalarchives.gov.uk/ukut/aac/2025/332"/>
+	  <FRBRuri value="https://caselaw.nationalarchives.gov.uk/ukut/aac/2025/332"/>
+	  <FRBRdate date="2025-10-06" name="decision"/>
+	  <FRBRauthor href="#ukut-aac"/>
+	  <FRBRlanguage language="eng"/>
+	</FRBRExpression>
+	<FRBRManifestation>
+	  <FRBRthis value="https://caselaw.nationalarchives.gov.uk/ukut/aac/2025/332/data.xml"/>
+	  <FRBRuri value="https://caselaw.nationalarchives.gov.uk/ukut/aac/2025/332/data.xml"/>
+	  <FRBRdate date="2025-12-09T16:32:12" name="transform"/>
+	  <FRBRdate date="2025-12-10T08:51:13" name="tna-enriched"/>
+	  <FRBRauthor href="#tna"/>
+	  <FRBRformat value="application/xml"/>
+	</FRBRManifestation>
+      </identification>
+      <lifecycle source="#">
+	<eventRef date="2025-07-21" refersTo="#hearing" source="#"/>
+	<eventRef date="2025-12-08" refersTo="#decision" source="#"/>
+      </lifecycle>
+      <references source="#tna">
+	<TLCOrganization eId="ukut-aac" href="https://www.gov.uk/courts-tribunals/upper-tribunal-administrative-appeals-chamber" showAs="United Kingdom Upper Tribunal (Administrative Appeals Chamber)"/>
+	<TLCOrganization eId="tna" href="https://www.nationalarchives.gov.uk/" showAs="The National Archives"/>
+	<TLCEvent eId="hearing" href="#" showAs="hearing"/>
+	<TLCEvent eId="decision" href="#" showAs="decision"/>
+	<TLCPerson eId="tr" href="" showAs="TR"/>
+	<TLCPerson eId="gd" href="" showAs="GD"/>
+	<TLCPerson eId="secretary-of-state-for-work-and-pensions" href="" showAs="SECRETARY OF STATE FOR WORK AND PENSIONS"/>
+	<TLCRole eId="appellant" href="" showAs="Appellant"/>
+	<TLCRole eId="respondent" href="" showAs="Respondent"/>
+      </references>
+      <proprietary source="#">
+	<uk:court>UKUT-AAC</uk:court>
+	<uk:year>2025</uk:year>
+	<uk:number>332</uk:number>
+	<uk:cite>[2025] UKUT 332 (AAC)</uk:cite>
+	<uk:parser>1.1.0</uk:parser>
+	<uk:hash>6dfd8a83232031edcb68e7e988fd6c8345b37836a646bdcbff6cad950456abfe</uk:hash>
+	<uk:tna-enrichment-engine>7.4.0</uk:tna-enrichment-engine>
+      </proprietary>
+      
+    </meta>
+    <coverPage>
+      <p class="Header"><img src="image1.png"/></p>
+    </coverPage>
+    <header>
+      <p>Neutral Citation Number: <neutralCitation>[2025] UKUT 332 (AAC)</neutralCitation></p>
+      <p>Appeal Nos. UA-2024-000383-PIP and</p>
+      <p>UA-2024-000293-ESA</p>
+      <p>RULE 14 Order:</p>
+      <p>Save with the permission of this Tribunal, no one shall publish or reveal the name or address of the appellant TR or the town in which she lives, or any information that would be likely to lead to identification of the same.</p>
+      <p>Any breach of this order is liable to be treated as a contempt of court and may be punishable by imprisonment, fine or other sanctions under section 25 of the Tribunals, Courts and Enforcement Act 2007. The maximum punishment that may be imposed is a sentence of two years&#8217; imprisonment or an unlimited fine. </p>
+      <p><courtType refersTo="#ukut-aac">IN THE UPPER TRIBUNAL </courtType></p>
+      <p><courtType refersTo="#ukut-aac">ADMINISTRATIVE APPEALS CHAMBER</courtType></p>
+      <p>Between:</p>
+      <blockContainer>
+	<num>(1)</num>
+	<p class="ListParagraph"><party as="#appellant" refersTo="#tr">TR</party></p>
+      </blockContainer>
+      <blockContainer>
+	<num>(2)</num>
+	<p class="ListParagraph"><party as="#appellant" refersTo="#gd">GD</party></p>
+      </blockContainer>
+      <p><role refersTo="#appellant">Appellants</role></p>
+      <p>- v -</p>
+      <p><party as="#respondent" refersTo="#secretary-of-state-for-work-and-pensions">SECRETARY OF STATE FOR WORK AND PENSIONS</party></p>
+      <p><role refersTo="#respondent">Respondent</role></p>
+      <p>Before: The Hon. Mrs Justice Heather Williams DBE, Upper Tribunal Judge West and Upper Tribunal Judge Stout</p>
+      <p>Hearing date: <marker name="tab"/><docDate date="2025-07-21" refersTo="#hearing">21 July 2025</docDate></p>
+      <p>Mode of hearing: <marker name="tab"/>Hybrid</p>
+      <p>Representation:</p>
+      <p>For TR:<marker name="tab"/><marker name="tab"/>David Stead, Tyne and Wear Centre Against Unemployment</p>
+      <p>For GD:<marker name="tab"/><marker name="tab"/>Tom Royston of counsel, instructed by Child Poverty Action Group</p>
+      <p>Respondent:<marker name="tab"/>Paul Skinner of counsel</p>
+      <p>On appeal from (in the case of TR):</p>
+      <p>Tribunal:<marker name="tab"/><marker name="tab"/>First-Tier Tribunal (Social Entitlement Chamber)</p>
+      <p>Tribunal Case No:<marker name="tab"/>SC232/22/00219</p>
+      <p>Tribunal Venue:<marker name="tab"/>North Shields</p>
+      <p>Decision Date:<marker name="tab"/>11 October 2023</p>
+      <p>On appeal from (in the case of GD):</p>
+      <p>Tribunal:<marker name="tab"/><marker name="tab"/>First-Tier Tribunal (Social Entitlement Chamber)</p>
+      <p>Tribunal Case No:<marker name="tab"/>SC302/23/00131</p>
+      <p>Tribunal Venue:<marker name="tab"/>Ashford</p>
+      <p>Decision Date:<marker name="tab"/>28 June 2023</p>
+      <p>SUMMARY OF DECISION</p>
+      <p>REVIEWS, REVISIONS AND SUPERSESSIONS (30)</p>
+      <p>This case concerns appeals brought following an application to the Secretary of State for revision of a previous decision of the Secretary of State under section 8 of the Social Security Act 1998 (SSA 1998) or previous supersession decision under section 10 of that Act. The three-judge panel of the Upper Tribunal reviews the case law and decides (disapproving in part PH and SM v SSWP (DLA) (JSA) [2018] UKUT 404 (AAC) and some other earlier cases) that:-</p>
+      <blockContainer>
+	<num>(1)</num>
+	<p>Where an application for revision has been made more than 13 months after the original decision or supersession decision, whether the First-tier Tribunal has jurisdiction on appeal depends on the Secretary of State having considered an application that is in substance a request for revision that raises grounds which, if made out, would be capable of being in fact or law an official error (or other relevant &#8220;any time&#8221; ground for revision);</p>
+      </blockContainer>
+      <blockContainer>
+	<num>(2)</num>
+	<p>If the Tribunal decides that, properly construed, the application was not such an application, the Tribunal must strike out the appeal under rule 8(2)(a) of the Tribunal Procedural Rules for lack of jurisdiction;</p>
+      </blockContainer>
+      <blockContainer>
+	<num>(3)</num>
+	<p>If an application has been made but the Secretary of State has not yet considered it, the Tribunal may consider staying the appeal to enable the Secretary of State to do so;</p>
+      </blockContainer>
+      <blockContainer>
+	<num>(4)</num>
+	<p>If the Secretary of State has considered such an application, the primary one-month time limit (with maximum 13-month extension) for appealing to the Tribunal under regulation 22 of the Tribunal Procedure Rules applies, and it begins to run from the date the claimant is sent notice of the revision decision;</p>
+      </blockContainer>
+      <blockContainer>
+	<num>(5)</num>
+	<p>On such appeals, if the appeal is brought within that time limit (including any extension), then: </p>
+      </blockContainer>
+      <blockContainer>
+	<num>a.</num>
+	<p>if the application was for revision of an original decision under section 8,  the First-tier Tribunal has jurisdiction on a &#8220;full merits&#8221; and de novo basis and must deal with the case as if it is standing in the shoes of the Secretary of State on the date that the Secretary of State made the original decision under section 8, save that (by virtue of section 12(8)(a) of the SSA 1998) it need not consider any issue not raised by the appeal; </p>
+      </blockContainer>
+      <blockContainer>
+	<num>b.</num>
+	<p>if the application was for revision of a supersession decision under section 10, the First-tier Tribunal&#8217;s jurisdiction is similarly &#8220;full merits&#8221; and de novo but the Tribunal is standing in the shoes of the Secretary of State on the date that the Secretary of State made the supersession decision and so is limited, as the Secretary of State was when taking the decision, to considering whether one of the legislative grounds for supersession has been established and, if so, what the consequences of that should be applying the legislative scheme.</p>
+      </blockContainer>
+      <p>The same &#8220;full merits&#8221; approach applies whether the Secretary of State refuses the application to revise, or allows it only in part or (obiter)<span/>revises it adversely to the claimant.</p>
+      <p>Please note the Summary of Decision is included for the convenience of readers. It does not form part of the decision. The Decision and Reasons of the judges follow.</p>
+      <p>DECISION</p>
+    </header>
+    <judgmentBody>
+<decision>
+<paragraph eId="para_1">
+	  <num>1.</num>
+	  <content>
+	    <p class="ListParagraph">The appeals in both cases are remitted to the First-tier Tribunal for reconsideration at (separate) oral hearings in accordance with the law as set out in this decision.</p>
+	  </content>
+	</paragraph>
+<paragraph eId="para_2">
+	  <num>2.</num>
+	  <content>
+	    <p class="ListParagraph">The new First-tier Tribunals should not involve the tribunal judge, medical member or disability member previously involved, in TR&#8217;s case, in considering this appeal on 11 October 2023 and, in GD&#8217;s case, on 28 June 2023.</p>
+	  </content>
+	</paragraph>
+<paragraph eId="para_3">
+	  <num>3.</num>
+	  <content>
+	    <p class="ListParagraph">The new First-tier Tribunals can only consider the appeal by reference to the appellants&#8217; health and other circumstances as they were at the date of the original decisions by the Secretary of State under appeal (namely, in TR&#8217;s case, on 26 May 2017 and, in GD&#8217;s case, on 19 April 2018). </p>
+	  </content>
+	</paragraph>
+<paragraph eId="para_4">
+	  <num>4.</num>
+	  <content>
+	    <p class="ListParagraph">The new First-tier Tribunals are not bound in any way by the decision of the previous tribunals. Depending on the findings of fact they make, the new tribunals may reach the same or a different outcome to the previous tribunal.</p>
+	  </content>
+	</paragraph>
+<level eId="lvl_2">
+	  <content>
+	    <p>These Directions may be supplemented by later directions by a Tribunal Caseworker, Tribunal Registrar or Judge in the Social Entitlement Chamber of the First-tier Tribunal. </p>
+	    <p>REASONS FOR DECISION</p>
+	    <p class="Heading1">Introduction</p>
+	  </content>
+	</level>
+<paragraph eId="lvl_3">
+	  <num>1.</num>
+	  <intro>
+	    <p class="ListParagraph">These two cases were listed together to be heard by a three-judge panel of the Upper Tribunal because they raise questions of law of special difficulty or important principles of practice in relation to applications for revision of decisions in relation to benefit entitlements made more than 13 months after the original decision was notified to the claimant. In particular, they were listed to consider the following questions:</p>
+	  </intro>
+	  <subparagraph>
+	    <num>a.</num>
+	    <content>
+	      <p class="ListParagraph">Whether a right of appeal to the First-tier Tribunal arises in respect of an application for revision on grounds of official error only if the decision was actually made in consequence of an official error;</p>
+	    </content>
+	  </subparagraph>
+	  <subparagraph>
+	    <num>b.</num>
+	    <intro>
+	      <p class="ListParagraph">If not, what condition must be satisfied to give rise to a right of appeal, in particular:</p>
+	    </intro>
+	    <subparagraph>
+	      <num>i.</num>
+	      <content>
+		<p class="ListParagraph">Is it sufficient that the Secretary of State has considered an application that is, properly construed, an application on the ground of official error;</p>
+	      </content>
+	    </subparagraph>
+	    <subparagraph>
+	      <num>ii.</num>
+	      <content>
+		<p class="ListParagraph">Or does the claimant have to raise in the application (or, potentially, on appeal) an arguable case of &#8216;official error&#8217;; and,</p>
+	      </content>
+	    </subparagraph>
+	  </subparagraph>
+	  <subparagraph>
+	    <num>c.</num>
+	    <content>
+	      <p class="ListParagraph">Whether, if the First-tier Tribunal has jurisdiction to hear such an appeal, it must determine the appeal in the same way as it would an &#8216;ordinary&#8217; appeal against the original decision on its full merits, or whether it is limited to considering only the alleged &#8216;official error&#8217; grounds.</p>
+	    </content>
+	  </subparagraph>
+	</paragraph>
+<paragraph eId="lvl_4">
+	  <num>2.</num>
+	  <content>
+	    <p class="ListParagraph">The structure of our decision is as follows:-</p>
+	    <toc>
+	      <tocItem class="TOC1" href="#" level="0"><a href="#lvl_2"><span class="Hyperlink">Introduction</span><marker name="tab"/><inline name="page">4</inline></a></tocItem>
+	      <tocItem class="TOC1" href="#" level="0"><a href="#lvl_5"><span class="Hyperlink">The facts of TR&#8217;s case and the First-tier Tribunal&#8217;s decision</span><marker name="tab"/><inline name="page">4</inline></a></tocItem>
+	      <tocItem class="TOC1" href="#" level="0"><a href="#lvl_8"><span class="Hyperlink">The facts of GD&#8217;s case and the First-tier Tribunal&#8217;s decision</span><marker name="tab"/><inline name="page">6</inline></a></tocItem>
+	      <tocItem class="TOC1" href="#" level="0"><a href="#lvl_9"><span class="Hyperlink">The grounds of appeal in both cases and the parties&#8217; positions</span><marker name="tab"/><inline name="page">7</inline></a></tocItem>
+	      <tocItem class="TOC1" href="#" level="0"><a href="#lvl_10"><span class="Hyperlink">Relevant legislative provisions</span><marker name="tab"/><inline name="page">9</inline></a></tocItem>
+	      <tocItem class="TOC1" href="#" level="0"><a href="#lvl_11"><span class="Hyperlink">The legal framework</span><marker name="tab"/><inline name="page">20</inline></a></tocItem>
+	      <tocItem class="TOC1" href="#" level="0"><a href="#lvl_15"><span class="Hyperlink">Previous case law</span><marker name="tab"/><inline name="page">29</inline></a></tocItem>
+	      <tocItem class="TOC1" href="#" level="0"><a href="#lvl_23"><span class="Hyperlink">What is required in order to trigger the right of appeal to the Tribunal in cases to which mandatory reconsideration applies</span><marker name="tab"/><inline name="page">45</inline></a></tocItem>
+	      <tocItem class="TOC1" href="#" level="0"><a href="#lvl_24"><span class="Hyperlink">Conclusion on the issues of principle</span><marker name="tab"/><inline name="page">51</inline></a></tocItem>
+	      <tocItem class="TOC1" href="#" level="0"><a href="#lvl_25"><span class="Hyperlink">Disposal in TR&#8217;s case</span><marker name="tab"/><inline name="page">52</inline></a></tocItem>
+	      <tocItem class="TOC1" href="#" level="0"><a href="#lvl_26"><span class="Hyperlink">Disposal in GD&#8217;s case</span><marker name="tab"/><inline name="page">52</inline></a></tocItem>
+	    </toc>
+	  </content>
+	</paragraph>
+<paragraph eId="lvl_6">
+	  <num>3.</num>
+	  <content>
+	    <p class="ListParagraph"><span>TR&#8217;s case concerns her entitlement to Personal Independence Payment (PIP) under <ref href="http://www.legislation.gov.uk/id/ukpga/1998/14/section/78" uk:canonical="1998 c. 14 s. 78" uk:origin="TNA" uk:type="legislation">sections 78</ref> and 79 of the <ref href="http://www.legislation.gov.uk/id/ukpga/1998/14" uk:canonical="1998 c. 14" uk:origin="TNA" uk:type="legislation">Social Security Act 1998</ref> (&#8220;<ref href="http://www.legislation.gov.uk/id/ukpga/1998/14" uk:canonical="1998 c. 14" uk:origin="TNA" uk:type="legislation">SSA 1998</ref>&#8221;) and the Social Security (Personal Independence Payment) Regulations 2013 (SI 2013/377) (&#8220;the PIP Regulations&#8221;).</span></p>
+	  </content>
+	</paragraph>
+<paragraph eId="lvl_7">
+	  <num>4.</num>
+	  <content>
+	    <p class="ListParagraph">TR first made a claim to PIP in 2015. On that occasion she was awarded 2 points in relation to daily living activities. The decision was not revised on mandatory reconsideration and was upheld by the First-tier Tribunal on appeal.</p>
+	  </content>
+	</paragraph>
+<paragraph eId="para_5">
+	  <num>5.</num>
+	  <content>
+	    <p class="ListParagraph">TR made a second claim to PIP on 6 March 2017. On 26 May 2017 the Secretary of State decided not to make an award of PIP, allocating no points for either the daily living or mobility components. The appellant sought mandatory reconsideration of the PIP refusal, and on 11 July 2017 the Secretary of State decided not to revise the May 2017 decision. TR did not appeal that decision to the First-tier Tribunal at the time.</p>
+	  </content>
+	</paragraph>
+<paragraph eId="para_6">
+	  <num>6.</num>
+	  <content>
+	    <p class="ListParagraph">Two decisions of the Upper Tribunal, MH v Secretary of State for Work and Pensions [2017] AACR 12 and RJ v Secretary of State for Work and Pensions [2017] AACR 32, prompted the Secretary of State to undertake a Legal Entitlements and Administrative Practices (&#8220;LEAP&#8221;) exercise. MH was decided on 28 November 2016 and concerned assessment of &#8216;overwhelming psychological distress&#8217; when assessing mobility activity 2 (planning and following a journey). RJ was decided on 9 March 2017 and concerned the requirement that an activity be carried out &#8216;safely&#8217; for the purposes of regulation 4(2A) of the PIP Regulations.</p>
+	  </content>
+	</paragraph>
+<paragraph eId="para_27">
+	  <num>27.</num>
+	  <content>
+	    <p class="ListParagraph"><span>Chapter 2 of the <ref href="http://www.legislation.gov.uk/id/ukpga/1998/14" uk:canonical="1998 c. 14" uk:origin="TNA" uk:type="legislation">SSA 1998</ref> makes provision for benefits decisions to be made by the Secretary of State and for appeals to the First-tier Tribunal and thereafter the Upper Tribunal. Sections 8, 9 and 10 of the SSA 1998 provide, respectively, for the Secretary of State to make decisions, revision decisions and supersession decisions. They provide (so far as relevant) as follows:</span></p>
+	    <block name="embeddedStructure"><embeddedStructure>
+		<paragraph>
+		  <num>8.</num>
+		  <content>
+		    <p class="Quote">&#8212; Decisions by Secretary of State.</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(1)</num>
+		  <content>
+		    <p class="Quote">Subject to the provisions of this Chapter, it shall be for the Secretary of State&#8212;</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(a)</num>
+		  <content>
+		    <p class="Quote">to decide any claim for a relevant benefit;</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(b)</num>
+		  <content>
+		    <p class="Quote">&#8230;; and</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(c)</num>
+		  <content>
+		    <p class="Quote">subject to subsection (5) below, to make any decision that falls to be made under or by virtue of a relevant enactment;</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(d)</num>
+		  <content>
+		    <p class="Quote">&#8230;.</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(2)</num>
+		  <content>
+		    <p class="Quote">Where at any time a claim for a relevant benefit is decided by the Secretary of State&#8212;</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(a)</num>
+		  <content>
+		    <p class="Quote">the claim shall not be regarded as subsisting after that time; and</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(b)</num>
+		  <content>
+		    <p class="Quote">accordingly, the claimant shall not (without making a further claim) be entitled to the benefit on the basis of circumstances not obtaining at that time.</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(3)</num>
+		  <content>
+		    <p class="Quote">In this Chapter &#8220;relevant benefit&#8221;, means any of the following, namely&#8212;</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(a)</num>
+		  <content>
+		    <p class="Quote">benefit under Parts II to V of the Contributions and Benefits Act;</p>
+		  </content>
+		</paragraph>
+		<level>
+		  <content>
+		    <p class="Quote">&#8230;</p>
+		  </content>
+		</level>
+		<paragraph>
+		  <num>(ba)</num>
+		  <content>
+		    <p class="Quote">an employment and support allowance;&#8230;</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(baa)</num>
+		  <content>
+		    <p class="Quote">personal independence payment;</p>
+		  </content>
+		</paragraph>
+		<level>
+		  <content>
+		    <p class="Quote">&#8230;</p>
+		  </content>
+		</level>
+		<paragraph>
+		  <num>9.</num>
+		  <content>
+		    <p class="Quote">&#8212; Revision of decisions.</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(1)</num>
+		  <content>
+		    <p class="Quote">Any decision of the Secretary of State under section 8 above or section 10 below may be revised by the Secretary of State&#8212;</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(a)</num>
+		  <content>
+		    <p class="Quote">either within the prescribed period or in prescribed cases or circumstances; and</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(b)</num>
+		  <content>
+		    <p class="Quote">either on an application made for the purpose or on his own initiative;</p>
+		  </content>
+		</paragraph>
+		<level>
+		  <content>
+		    <p class="Quote">and regulations may prescribe the procedure by which a decision of the Secretary of State may be so revised.</p>
+		  </content>
+		</level>
+		<paragraph>
+		  <num>(2)</num>
+		  <content>
+		    <p class="Quote">In making a decision under subsection (1) above, the Secretary of State need not consider any issue that is not raised by the application or, as the case may be, did not cause him to act on his own initiative.</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(3)</num>
+		  <content>
+		    <p class="Quote">Subject to subsections (4) and (5) and section 27 below, a revision under this section shall take effect as from the date on which the original decision took (or was to take) effect.</p>
+		  </content>
+		</paragraph>
+		<level>
+		  <content>
+		    <p class="Quote">&#8230;</p>
+		  </content>
+		</level>
+		<paragraph>
+		  <num>(5)</num>
+		  <content>
+		    <p class="Quote">Where a decision is revised under this section, for the purpose of any rule as to the time allowed for bringing an appeal, the decision shall be regarded as made on the date on which it is so revised.</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(6)</num>
+		  <content>
+		    <p class="Quote">Except in prescribed circumstances, an appeal against a decision of the Secretary of State shall lapse if the decision is revised under this section before the appeal is determined.</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>10.</num>
+		  <content>
+		    <p class="Quote">&#8212; Decisions superseding earlier decisions.</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(1)</num>
+		  <content>
+		    <p class="Quote">Subject to subsection (3) below, the following, namely&#8212;</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(a)</num>
+		  <content>
+		    <p class="Quote"><span>any decision of the Secretary of State under section 8 above or this section, whether as originally made or as revised under <ref href="http://www.legislation.gov.uk/id/ukpga/1998/14/section/9" uk:canonical="1998 c. 14 s. 9" uk:origin="TNA" uk:type="legislation">section 9</ref> above; ...</span></p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(aa)</num>
+		  <content>
+		    <p class="Quote">any decision under this Chapter of an appeal tribunal or a Commissioner; and</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(b)</num>
+		  <content>
+		    <p class="Quote">any decision under this Chapter of the First-tier Tribunal or any decision of the Upper Tribunal which relates to any such decision may be superseded by a decision made by the Secretary of State, either on an application made for the purpose or on his own initiative.</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(2)</num>
+		  <content>
+		    <p class="Quote">In making a decision under subsection (1) above, the Secretary of State need not consider any issue that is not raised by the application or, as the case may be, did not cause him to act on his own initiative.</p>
+		  </content>
+		</paragraph>
+		<paragraph>
+		  <num>(3)</num>
+		  <content>
+		    <p class="Quote">Regulations may prescribe the cases and circumstances in which, and the procedure by which, a decision may be made under this section.</p>
+		  </content>
+		</paragraph>
+		<level>
+		  <content>
+		    <p class="Quote">&#8230;</p>
+		  </content>
+		</level>
+		<paragraph>
+		  <num>(5)</num>
+		  <content>
+		    <p class="Quote">Subject to subsection (6) and section 27 below, a decision under this section shall take effect as from the date on which it is made or, where applicable, the date on which the application was made.</p>
+		  </content>
+		</paragraph>
+		<level>
+		  <content>
+		    <p class="Quote">&#8230;</p>
+		  </content>
+		</level>
+		<paragraph>
+		  <num>(7)</num>
+		  <content>
+		    <p class="Quote">In this section&#8212;</p>
+		  </content>
+		</paragraph>
+		<level>
+		  <content>
+		    <p class="Quote">&#8220;appeal tribunal&#8221;  means an appeal tribunal constituted under Chapter 1 of this Part (the functions of which have been transferred to the First-tier Tribunal);</p>
+		  </content>
+		</level>
+		<level>
+		  <content>
+		    <p class="Quote">&#8220;Commissioner&#8221; means a person appointed as a Social Security Commissioner under Schedule 4 (the functions of whom have been transferred to the Upper Tribunal), and includes a tribunal of such persons.</p>
+		  </content>
+		</level>
+	      </embeddedStructure></block>
+	  </content>
+	</paragraph>
+<paragraph eId="para_28">
+	  <num>28.</num>
+	  <content>
+	    <p class="ListParagraph">As can be seen, a key difference between revision and supersession is identified by <ref href="http://www.legislation.gov.uk/id/ukpga/1998/14/section/9/3" uk:canonical="1998 c. 14 s. 9" uk:origin="TNA" uk:type="legislation">sections 9(3)</ref> and 10(5). Subject to exceptions for which provision is made in the regulations (and which do not concern us in this case), a revision decision under <ref href="http://www.legislation.gov.uk/id/ukpga/1998/14/section/9" uk:canonical="1998 c. 14 s. 9" uk:origin="TNA" uk:type="legislation">section 9</ref> takes effect from the date of the original section 8 decision whereas a supersession decision under section 10 only takes effect from the date the supersession request was made or was decided.</p>
+	  </content>
+	</paragraph>
+</decision>
+</judgmentBody>
+</judgment>
+</akomaNtoso>

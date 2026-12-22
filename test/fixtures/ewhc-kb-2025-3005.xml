@@ -1,0 +1,676 @@
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:uk="https://caselaw.nationalarchives.gov.uk/akn">
+  <judgment name="judgment">
+    <meta>
+      <identification source="#tna">
+	<FRBRWork>
+	  <FRBRthis value="https://caselaw.nationalarchives.gov.uk/id/ewhc/kb/2025/3005"/>
+	  <FRBRuri value="https://caselaw.nationalarchives.gov.uk/id/ewhc/kb/2025/3005"/>
+	  <FRBRdate date="2025-11-17" name="judgment"/>
+	  <FRBRauthor href="#ewhc-kbd"/>
+	  <FRBRcountry value="GB-UKM"/>
+	  <FRBRnumber value="3005"/>
+	  <FRBRname value="Transport for London v Persons Unknown &amp; Ors"/>
+	</FRBRWork>
+	<FRBRExpression>
+	  <FRBRthis value="https://caselaw.nationalarchives.gov.uk/ewhc/kb/2025/3005"/>
+	  <FRBRuri value="https://caselaw.nationalarchives.gov.uk/ewhc/kb/2025/3005"/>
+	  <FRBRdate date="2025-11-17" name="judgment"/>
+	  <FRBRauthor href="#ewhc-kbd"/>
+	  <FRBRlanguage language="eng"/>
+	</FRBRExpression>
+	<FRBRManifestation>
+	  <FRBRthis value="https://caselaw.nationalarchives.gov.uk/ewhc/kb/2025/3005/data.xml"/>
+	  <FRBRuri value="https://caselaw.nationalarchives.gov.uk/ewhc/kb/2025/3005/data.xml"/>
+	  <FRBRdate date="2025-11-24T13:12:02" name="transform"/>
+	  <FRBRdate date="2025-11-24T13:46:14" name="tna-enriched"/>
+	  <FRBRauthor href="#tna"/>
+	  <FRBRformat value="application/xml"/>
+	</FRBRManifestation>
+      </identification>
+      <lifecycle source="#">
+	<eventRef date="2025-11-17" refersTo="#judgment" source="#"/>
+      </lifecycle>
+      <references source="#tna">
+	<TLCOrganization eId="ewhc-kbd" href="https://www.gov.uk/courts-tribunals/queens-bench-division-of-the-high-court" shortForm="The King's Bench Division" showAs="The King's Bench Division of the High Court"/>
+	<TLCOrganization eId="tna" href="https://www.nationalarchives.gov.uk/" showAs="The National Archives"/>
+	<TLCEvent eId="judgment" href="#" showAs="judgment"/>
+	<TLCPerson eId="transport-for-london" href="" showAs="TRANSPORT FOR LONDON"/>
+	<TLCPerson eId="persons-unknown" href="" showAs="PERSONS UNKNOWN"/>
+	<TLCPerson eId="mr-alexander-rodger-and-137-others" href="" showAs="MR ALEXANDER RODGER AND 137 OTHERS"/>
+	<TLCPerson eId="ms-alyson-lee-and-167-others" href="" showAs="MS ALYSON LEE AND 167 OTHERS"/>
+	<TLCRole eId="claimant" href="" showAs="Claimant"/>
+	<TLCRole eId="defendant" href="" showAs="Defendant"/>
+	<TLCPerson eId="judge-the-honourable-mr-justice-morris" href="/judge-the-honourable-mr-justice-morris" showAs="THE HONOURABLE MR JUSTICE MORRIS"/>
+      </references>
+      <proprietary source="#">
+	<uk:court>EWHC-KBD</uk:court>
+	<uk:year>2025</uk:year>
+	<uk:number>3005</uk:number>
+	<uk:cite>[2025] EWHC 3005 (KB)</uk:cite>
+	<uk:parser>0.27.1</uk:parser>
+	<uk:hash>b1922ba983a23a9d03eb9ac39214dc18fcff50f46a1e944abbda03136544efda</uk:hash>
+	<uk:jurisdiction/>
+	<uk:tna-enrichment-engine>7.4.0</uk:tna-enrichment-engine>
+      </proprietary>
+      
+    </meta>
+    <header>
+      <p><img src="image1.png"/></p>
+      <p class="CoverText">Neutral Citation Number: <neutralCitation>[2025] EWHC 3005 (KB)</neutralCitation></p>
+      <p class="CoverText">Cases Nos: QB-2021-003841</p>
+      <p class="CoverText">QB-2021-004122</p>
+      <p class="CoverText">KB-2022-003542</p>
+      <p class="CoverMain"><courtType refersTo="#ewhc-kbd">IN THE HIGH COURT OF JUSTICE</courtType></p>
+      <p><courtType refersTo="#ewhc-kbd" style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">KING&#8217;S BENCH DIVISION</courtType></p>
+      <p class="CoverText">Royal Courts of Justice</p>
+      <p class="CoverText">Strand, London, WC2A 2LL</p>
+      <p class="CoverText">Date:  <docDate date="2025-11-17" refersTo="#judgment">17 November 2025</docDate></p>
+      <p><span style="font-weight:bold">Before</span> :</p>
+      <p class="CoverMain"><judge refersTo="#judge-the-honourable-mr-justice-morris">THE HONOURABLE MR JUSTICE MORRIS</judge></p>
+      <p>- - - - - - - - - - - - - - - - - - - - -</p>
+      <p><span style="font-weight:bold">Between :</span></p>
+      <table uk:widths="1.23in 3.87in 1.24in">
+	<tr>
+	  <td>
+	    <p/>
+	    <p/>
+	  </td>
+	  <td>
+	    <p><party as="#claimant" refersTo="#transport-for-london" style="font-weight:bold">TRANSPORT FOR LONDON</party></p>
+	  </td>
+	  <td>
+	    <p class="CoverMain"><role refersTo="#claimant">Claimant</role></p>
+	  </td>
+	</tr>
+	<tr>
+	  <td>
+	    <p/>
+	    <p/>
+	  </td>
+	  <td>
+	    <p><span style="font-weight:bold">- and -</span></p>
+	  </td>
+	  <td>
+	    <p class="CoverMain"/>
+	  </td>
+	</tr>
+	<tr>
+	  <td>
+	    <p/>
+	  </td>
+	  <td>
+	    <p><party as="#defendant" refersTo="#persons-unknown" style="font-weight:bold">(1) PERSONS UNKNOWN</party></p>
+	    <p><party as="#defendant" refersTo="#mr-alexander-rodger-and-137-others" style="font-weight:bold">(2) MR ALEXANDER RODGER AND 137 OTHERS</party></p>
+	  </td>
+	  <td>
+	    <p class="CoverMain"/>
+	    <p class="CoverMain"/>
+	    <p class="CoverMain"><role refersTo="#defendant">Defendants</role></p>
+	  </td>
+	</tr>
+      </table>
+      <p><span style="font-weight:bold">(The &#8220;TfL IB Claims&#8221;)</span></p>
+      <p><span style="font-weight:bold">And between :</span></p>
+      <table uk:widths="1.23in 3.87in 1.24in">
+	<tr>
+	  <td>
+	    <p/>
+	    <p/>
+	  </td>
+	  <td>
+	    <p><party as="#claimant" refersTo="#transport-for-london" style="font-weight:bold">TRANSPORT FOR LONDON</party></p>
+	  </td>
+	  <td>
+	    <p class="CoverMain"><role refersTo="#claimant">Claimant</role></p>
+	  </td>
+	</tr>
+	<tr>
+	  <td>
+	    <p/>
+	    <p/>
+	  </td>
+	  <td>
+	    <p><span style="font-weight:bold">- and -</span></p>
+	  </td>
+	  <td>
+	    <p class="CoverMain"/>
+	  </td>
+	</tr>
+	<tr>
+	  <td>
+	    <p/>
+	  </td>
+	  <td>
+	    <p><party as="#defendant" refersTo="#persons-unknown" style="font-weight:bold">(1) PERSONS UNKNOWN</party></p>
+	    <p><party as="#defendant" refersTo="#ms-alyson-lee-and-167-others" style="font-weight:bold">(2) MS ALYSON LEE AND 167 OTHERS</party></p>
+	    <p/>
+	  </td>
+	  <td>
+	    <p class="CoverMain"/>
+	    <p class="CoverMain"/>
+	    <p class="CoverMain"><role refersTo="#defendant">Defendants</role></p>
+	  </td>
+	</tr>
+      </table>
+      <p><span style="font-weight:bold">(The &#8220;TfL JSO Claim&#8221;)</span></p>
+      <p>- - - - - - - - - - - - - - - - - - - - -</p>
+      <p>- - - - - - - - - - - - - - - - - - - - -</p>
+      <p><span style="font-weight:bold">Andrew Fraser-Urquhart KC and Charles Forrest </span>(instructed by<span style="font-weight:bold"> TfL</span>) for the <span style="font-weight:bold">Claimant</span></p>
+      <p><span style="font-weight:bold">Peter Lockley </span>(instructed by <span style="font-weight:bold">Good Law Project Limited, Solicitors</span>) for 37 Named Defendants in the TfL IB Claims (&#8220;the Represented Defendants&#8221;)</p>
+      <p><span style="font-weight:bold">Matthew Parry </span>(Named Defendant 143 in the TfL JSO Claim) attended and made representations</p>
+      <p>Five Named Defendants in the TfL IB Claims made written representations.  </p>
+      <p>Other Named Defendants appeared remotely as set out in Annex 2</p>
+      <p>No attendance or representation for the <span style="font-weight:bold">other Defendants</span></p>
+      <p>Hearing dates: 12 May 2025</p>
+      <p>- - - - - - - - - - - - - - - - - - - - -</p>
+      <p class="CoverDesc">Approved Judgment</p>
+      <p>This judgment was handed down remotely at 10.30am on 17<span style="vertical-align:super;font-size:smaller">th</span> November 2025 by circulation to the parties or their representatives by e-mail and by release to the National Archives.</p>
+      <p>.............................</p>
+    </header>
+    <judgmentBody><decision>
+<paragraph eId="para_28">
+	  <num>28.</num>
+	  <content>
+	    <p class="ParaLevel1">For these reasons, I decided that the Final Injunctions should remain in force for the time being, and that there would be an additional earlier review hearing in November 2025, at which stage further consideration could be given to the continuation of the Injunctions, in the light of events between May 2025 and that further hearing.</p>
+	  </content>
+	</paragraph>
+<level eId="lvl_12">
+	  <content>
+	    <p class="ParaLevel1"><span style="font-weight:bold">Postscript</span></p>
+	  </content>
+	</level>
+<paragraph eId="para_29">
+	  <num>29.</num>
+	  <content>
+	    <p class="ParaLevel1">Finally, as a postscript, more recently and since the second review hearing, TfL has indicated to the Court that, in the light of events since that hearing, its intention not to seek the continuation of the Injunctions at the next review hearing, which has now been fixed for 24 November 2025.</p>
+	  </content>
+	</paragraph>
+</decision></judgmentBody>
+<attachments>
+      <attachment>
+	<doc name="annex">
+	  <meta>
+	    <identification source="#tna">
+	      <FRBRWork>
+		<FRBRthis value="https://caselaw.nationalarchives.gov.uk/id/ewhc/kb/2025/3005/annex/1"/>
+		<FRBRuri value="https://caselaw.nationalarchives.gov.uk/id/ewhc/kb/2025/3005"/>
+		<FRBRdate date="2025-11-17" name="judgment"/>
+		<FRBRauthor href="#ewhc-kbd"/>
+		<FRBRcountry value="GB-UKM"/>
+	      </FRBRWork>
+	      <FRBRExpression>
+		<FRBRthis value="https://caselaw.nationalarchives.gov.uk/ewhc/kb/2025/3005/annex/1"/>
+		<FRBRuri value="https://caselaw.nationalarchives.gov.uk/ewhc/kb/2025/3005"/>
+		<FRBRdate date="2025-11-17" name="judgment"/>
+		<FRBRauthor href="#ewhc-kbd"/>
+		<FRBRlanguage language="eng"/>
+	      </FRBRExpression>
+	      <FRBRManifestation>
+		<FRBRthis value="https://caselaw.nationalarchives.gov.uk/ewhc/kb/2025/3005/annex/1/data.xml"/>
+		<FRBRuri value="https://caselaw.nationalarchives.gov.uk/ewhc/kb/2025/3005/data.xml"/>
+		<FRBRdate date="2025-11-24T13:12:02" name="transform"/>
+		<FRBRauthor href="#tna"/>
+		<FRBRformat value="application/xml"/>
+	      </FRBRManifestation>
+	    </identification>
+	  </meta>
+	  <mainBody>
+	    <p><span style="font-weight:bold">Annex 1</span></p>
+	    <p><span style="font-weight:bold">&#8220;The Represented Defendants&#8221;</span></p>
+	    <p><span style="font-weight:bold">Named Defendants represented by Good Law Project Limited in the TfL IB Claims</span></p>
+	    <table uk:widths="1.28in 4.98in">
+	      <tr>
+		<td>
+		  <p><span style="font-weight:bold;font-size:11pt">Named Defendant No</span></p>
+		</td>
+		<td>
+		  <p><span style="font-weight:bold;font-size:11pt">Name</span></p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>2</p>
+		</td>
+		<td>
+		  <p>Alyson Lee</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>7</p>
+		</td>
+		<td>
+		  <p>Anthony Whitehouse</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>20</p>
+		</td>
+		<td>
+		  <p>Daniel Shaw</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>21</p>
+		</td>
+		<td>
+		  <p>David Crawford</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>22</p>
+		</td>
+		<td>
+		  <p>David Jones</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>24 </p>
+		</td>
+		<td>
+		  <p>David Squire</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>26</p>
+		</td>
+		<td>
+		  <p>Diana Hekt</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>27</p>
+		</td>
+		<td>
+		  <p>Diana Warner</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>28</p>
+		</td>
+		<td>
+		  <p>Donald Bell</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>39</p>
+		</td>
+		<td>
+		  <p>James Bradbury</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>43</p>
+		</td>
+		<td>
+		  <p>Janine Eagling</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>47</p>
+		</td>
+		<td>
+		  <p>Joseph Shepherd</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>49</p>
+		</td>
+		<td>
+		  <p>Judith Bruce</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>50</p>
+		</td>
+		<td>
+		  <p>Julia Mercer</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>58</p>
+		</td>
+		<td>
+		  <p>Mair Bain</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>61</p>
+		</td>
+		<td>
+		  <p>Maria Lee</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>62</p>
+		</td>
+		<td>
+		  <p>Martin Newell</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>64</p>
+		</td>
+		<td>
+		  <p>Matthew Lunnon</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>66</p>
+		</td>
+		<td>
+		  <p>Meredith Williams</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>69</p>
+		</td>
+		<td>
+		  <p>Michelle Charlesworth</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>82</p>
+		</td>
+		<td>
+		  <p>Richard Ramsden</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>86</p>
+		</td>
+		<td>
+		  <p>Rosemary Webster</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>72</p>
+		</td>
+		<td>
+		  <p>Nicholas Cooper</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>76</p>
+		</td>
+		<td>
+		  <p>Paul Cooper</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>78</p>
+		</td>
+		<td>
+		  <p>Peter Blencowe</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>99</p>
+		</td>
+		<td>
+		  <p>Sue Spencer-Longhurst</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>100</p>
+		</td>
+		<td>
+		  <p>Susan Hagley</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>113</p>
+		</td>
+		<td>
+		  <p>Bethany Mogie</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>115</p>
+		</td>
+		<td>
+		  <p>Adrian Temple-Brown</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>117</p>
+		</td>
+		<td>
+		  <p>Christopher Parish</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>120</p>
+		</td>
+		<td>
+		  <p>Rebecca Lockyer</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>121</p>
+		</td>
+		<td>
+		  <p>Simon Milner-Edwards</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>123</p>
+		</td>
+		<td>
+		  <p>Virginia Morris</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>125</p>
+		</td>
+		<td>
+		  <p>Alex Gough</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>128</p>
+		</td>
+		<td>
+		  <p>Giovanna Lewis</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>129</p>
+		</td>
+		<td>
+		  <p>Susan Lyle</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>134</p>
+		</td>
+		<td>
+		  <p>Molly Berry</p>
+		</td>
+	      </tr>
+	    </table>
+	  </mainBody>
+	</doc>
+      </attachment>
+      <attachment>
+	<doc name="annex">
+	  <meta>
+	    <identification source="#tna">
+	      <FRBRWork>
+		<FRBRthis value="https://caselaw.nationalarchives.gov.uk/id/ewhc/kb/2025/3005/annex/2"/>
+		<FRBRuri value="https://caselaw.nationalarchives.gov.uk/id/ewhc/kb/2025/3005"/>
+		<FRBRdate date="2025-11-17" name="judgment"/>
+		<FRBRauthor href="#ewhc-kbd"/>
+		<FRBRcountry value="GB-UKM"/>
+	      </FRBRWork>
+	      <FRBRExpression>
+		<FRBRthis value="https://caselaw.nationalarchives.gov.uk/ewhc/kb/2025/3005/annex/2"/>
+		<FRBRuri value="https://caselaw.nationalarchives.gov.uk/ewhc/kb/2025/3005"/>
+		<FRBRdate date="2025-11-17" name="judgment"/>
+		<FRBRauthor href="#ewhc-kbd"/>
+		<FRBRlanguage language="eng"/>
+	      </FRBRExpression>
+	      <FRBRManifestation>
+		<FRBRthis value="https://caselaw.nationalarchives.gov.uk/ewhc/kb/2025/3005/annex/2/data.xml"/>
+		<FRBRuri value="https://caselaw.nationalarchives.gov.uk/ewhc/kb/2025/3005/data.xml"/>
+		<FRBRdate date="2025-11-24T13:12:02" name="transform"/>
+		<FRBRauthor href="#tna"/>
+		<FRBRformat value="application/xml"/>
+	      </FRBRManifestation>
+	    </identification>
+	  </meta>
+	  <mainBody>
+	    <p><span style="font-weight:bold">Annex 2</span></p>
+	    <p><span style="font-weight:bold">Named Defendants (other than Represented Defendants) appearing by CVP</span></p>
+	    <table class="TableGrid" uk:widths="1.97in 1.97in 1.97in">
+	      <tr>
+		<td>
+		  <p><span style="font-weight:bold;font-family:'Times New Roman';font-size:11pt">Name</span></p>
+		</td>
+		<td>
+		  <p><span style="font-weight:bold;font-family:'Times New Roman';font-size:11pt">TfL IB Claims Defendant </span><span style="font-weight:bold;font-family:'Times New Roman'">No</span></p>
+		</td>
+		<td>
+		  <p><span style="font-weight:bold;font-family:'Times New Roman';font-size:11pt">TfL JSO Claim Defendant </span><span style="font-weight:bold;font-family:'Times New Roman'">N</span><span style="font-weight:bold;font-family:'Times New Roman';font-size:11pt">o</span></p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>Ana Heyatawin</p>
+		</td>
+		<td>
+		  <p>4</p>
+		</td>
+		<td>
+		  <p/>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>Daniel Sargison</p>
+		</td>
+		<td>
+		  <p>19</p>
+		</td>
+		<td>
+		  <p>13</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>James Sargison</p>
+		</td>
+		<td>
+		  <p>40</p>
+		</td>
+		<td>
+		  <p/>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>Jonathan Mark Coleman</p>
+		</td>
+		<td>
+		  <p>46</p>
+		</td>
+		<td>
+		  <p/>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>Karen Matthews</p>
+		</td>
+		<td>
+		  <p>52</p>
+		</td>
+		<td>
+		  <p>98</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>Phillipa Clarke</p>
+		</td>
+		<td>
+		  <p>80</p>
+		</td>
+		<td>
+		  <p>37</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>Stephen Gower</p>
+		</td>
+		<td>
+		  <p>95</p>
+		</td>
+		<td>
+		  <p/>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>Darcy Mitchell</p>
+		</td>
+		<td>
+		  <p>130</p>
+		</td>
+		<td>
+		  <p>57</p>
+		</td>
+	      </tr>
+	      <tr>
+		<td>
+		  <p>Victoria Lindsell</p>
+		</td>
+		<td>
+		  <p>111</p>
+		</td>
+		<td>
+		  <p/>
+		</td>
+	      </tr>
+	    </table>
+	  </mainBody>
+	</doc>
+      </attachment>
+    </attachments></judgment>
+</akomaNtoso>
