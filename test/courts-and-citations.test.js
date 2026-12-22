@@ -43,6 +43,9 @@ test('paths, URLs and document UUIDs are recognised', () => {
 test('references that cannot be looked up explain what to do', () => {
   assert.throws(() => parseCaseReference('[1990] 2 AC 605'), /not a neutral citation.*uklaw_search/);
   assert.throws(() => parseCaseReference('UKEAT/0123/20/BA'), /appeal number/);
+  for (const text of ['[2007] EWCA 588', 'ewca/2007/588']) {
+    assert.throws(() => parseCaseReference(text), /"\[2007\] EWCA Civ 588".*"\[2007\] EWCA Crim 588"/);
+  }
   assert.throws(() => parseCaseReference('[2024] UKSC 1 at [23]'), /not a neutral citation/);
   assert.throws(() => parseCaseReference('../../admin'), /not a neutral citation/);
 });

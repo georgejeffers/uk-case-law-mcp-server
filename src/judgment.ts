@@ -5,14 +5,22 @@
 // everything else is left unnumbered.
 
 import { XMLParser } from 'fast-xml-parser';
+import { attributeBlocks, readCoram } from './attribution.js';
 
 export interface Block {
   text: string;
+  /** The text without its footnotes, for finding wording that runs across one. */
+  textWithoutNotes: string;
   /** Number printed in the judgment, for example "23" or "23A". Can repeat within a judgment. */
   number: string | null;
   /** Fragment that links to this block on Find Case Law. */
   anchor: string | null;
-  kind: 'front' | 'heading' | 'judge' | 'body';
+  /** "line" is a short unnumbered line that could be a heading or the end of the paragraph above. */
+  kind: 'front' | 'heading' | 'judge' | 'line' | 'body';
+  /** The document attached to the judgment that this block is in, such as "Annex 1". Null for the judgment itself. */
+  part: string | null;
+  /** The heading naming the judge or judges who wrote this block, when the document makes that clear. */
+  judge: string | null;
 }
 
 export interface Judgment {
@@ -69,14 +77,18 @@ export function parseJudgment(xml: string, path: string): Judgment {
     .filter(person => attr(person, 'eId')?.startsWith('judge-'))
     .map(person => oneLine(attr(person, 'showAs') ?? ''));
 
-  const front = findAll(root, 'coverPage').concat(findAll(root, 'header'))
-    .map(node => renderBlocks(childrenOf(node)))
-    .filter(Boolean)
-    .join('\n');
+  // Everything in the document except its metadata ends up in a block.
+  const sections = childrenOf(findAll(root, 'judgment')[0] ?? {}).filter(node => !['meta', '#text'].includes(tagOf(node)));
+  const bodyIndex = sections.findIndex(node => tagOf(node) === 'judgmentBody');
+  const front = sections.slice(0, bodyIndex).map(node => renderBlocks(childrenOf(node))).filter(Boolean).join('\n');
   const blocks = collectBlocks(childrenOf(body));
   classifyNumberedHeadings(blocks);
-  if (front && blocks.length > 0) {
-    blocks.unshift({ text: front, number: null, anchor: null, kind: 'front' });
+  if (front && blocks.length > 0) blocks.unshift(makeBlock(front, { kind: 'front' }));
+  blocks.push(...sections.slice(bodyIndex + 1).flatMap(collectParts));
+  attributeBlocks(blocks, readCoram(stripNotes(front), judges));
+  for (const block of blocks) {
+    block.textWithoutNotes = stripNotes(block.text);
+    block.text = showNotes(block.text);
   }
 
   return {
@@ -95,48 +107,133 @@ function humanizeCourtCode(code: string): string {
   return code.replace(/-/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
 }
 
-const isStructure = (node: XmlNode) => ['paragraph', 'level', 'decision'].includes(tagOf(node));
+/** Annexes, schedules and anything else after the judgment. Each keeps its own numbering. */
+function collectParts(section: XmlNode): Block[] {
+  const attachments = findAll([section], 'attachment');
+  const documents = attachments.length > 0 ? attachments.flatMap(childrenOf) : [section];
+  const counts = new Map<string, number>();
+  return documents.filter(node => tagOf(node) !== '#text').flatMap(document => {
+    const name = attr(document, 'name') ?? tagOf(document);
+    const count = (counts.get(name) ?? 0) + 1;
+    counts.set(name, count);
+    const part = `${name[0]!.toUpperCase()}${name.slice(1)} ${count}`;
+    const blocks = childrenOf(document).filter(node => tagOf(node) !== 'meta').flatMap(node => collectBlocks([node]));
+    return blocks.map(block => ({ ...block, part }));
+  });
+}
 
-function collectBlocks(nodes: XmlNode[]): Block[] {
+function makeBlock(text: string, fields: Partial<Block>): Block {
+  return { text, textWithoutNotes: text, number: null, anchor: null, kind: 'body', part: null, judge: null, ...fields };
+}
+
+// Elements that only group paragraphs. Text is collected from inside them.
+const GROUPS = new Set(['paragraph', 'level', 'decision', 'introduction', 'background', 'arguments', 'motivation', 'remedies',
+  'conclusions', 'mainBody', 'hcontainer', 'section', 'part', 'chapter', 'division']);
+const isGroup = (node: XmlNode) => GROUPS.has(tagOf(node));
+
+/** The numbers of all paragraphs that are elements in their own right. */
+function paragraphNumbers(nodes: XmlNode[]): string[] {
+  return nodes.filter(isGroup).flatMap(node =>
+    tagOf(node) === 'paragraph' ? [numberOf(node)].filter(number => number !== null) : paragraphNumbers(childrenOf(node)));
+}
+
+function collectBlocks(nodes: XmlNode[], numbers = new Set(paragraphNumbers(nodes))): Block[] {
   return nodes.flatMap(node => {
     const children = childrenOf(node);
+    const anchor = attr(node, 'eId');
     // A numbered paragraph is one block, so any numbering inside the legislation
     // or judgments it quotes stays part of its text.
-    if (tagOf(node) === 'paragraph') return toBlocks(children, attr(node, 'eId'));
-    if (!isStructure(node)) return toBlocks([node]);
+    if (tagOf(node) === 'paragraph') return splitSwallowed(children, numbers).flatMap(parts => toBlocks(parts, anchor));
+    if (!isGroup(node)) return toBlocks([node]);
 
-    const [own, nested] = [children.filter(child => !isStructure(child)), children.filter(isStructure)];
-    if (own.some(child => tagOf(child) === 'num')) {
-      return [...toBlocks(own, attr(node, 'eId')), ...collectBlocks(nested)];
+    if (children.some(child => tagOf(child) === 'num')) {
+      return [...toBlocks(children.filter(child => !isGroup(child)), anchor), ...collectBlocks(children.filter(isGroup), numbers)];
     }
     // Unnumbered text: one block per source paragraph, in document order.
-    return children.flatMap(child => {
-      if (isStructure(child)) return collectBlocks([child]);
+    const blocks: Block[] = [];
+    let groups: XmlNode[] = [];
+    for (const child of [...children, null]) {
+      if (child && isGroup(child)) {
+        groups.push(child);
+        continue;
+      }
+      if (child && tagOf(child) === '#text' && !String(child['#text']).trim()) continue;
+      blocks.push(...collectBlocks(groups, numbers));
+      groups = [];
+      if (!child) break;
       const parts = tagOf(child) === 'content' ? childrenOf(child) : [child];
-      return parts.flatMap(part => toBlocks([part], attr(node, 'eId'), attr(node, 'class') === 'author'));
-    });
+      blocks.push(...parts.flatMap(part => toBlocks([part], anchor, attr(node, 'class') === 'author')));
+    }
+    return blocks;
   });
+}
+
+const labelOf = (node: XmlNode): string => {
+  const num = childrenOf(node).find(child => tagOf(child) === 'num');
+  return num ? oneLine(inlineText(num)) : '';
+};
+// "12." and "[12]" number a paragraph. "(1)" and "(a)" number a list item or heading.
+const readNumber = (label: string): string | null => /^\[?(\d+(?:\.\d+)*[A-Z]{0,2})[\].:]*$/i.exec(label)?.[1] ?? null;
+const numberOf = (node: XmlNode): string | null => readNumber(labelOf(node));
+
+/**
+ * The source sometimes puts paragraph 24 inside paragraph 23, as if it were a list item.
+ * Take it out when it carries the next number and no paragraph beside it has that number.
+ */
+function splitSwallowed(children: XmlNode[], numbers: Set<string>): XmlNode[][] {
+  const own = readNumber(labelOf({ paragraph: children } as XmlNode));
+  if (own === null || !/^\d+$/.test(own)) return [children];
+  const groups: XmlNode[][] = [[]];
+  let next = Number(own) + 1;
+  let listStarted = false;
+  for (const child of children) {
+    const number = tagOf(child) === 'subparagraph' ? numberOf(child) : null;
+    if (number === String(next) && !numbers.has(number) && !listStarted) {
+      // An unnumbered line just before it is probably its heading.
+      const last = groups.at(-1)!.filter(node => tagOf(node) !== '#text').at(-1);
+      if (last && tagOf(last) === 'subparagraph' && !labelOf(last) && looksLikeHeading(renderBlocks([last]))) {
+        const group = groups.at(-1)!;
+        groups.push(group.splice(group.lastIndexOf(last)));
+      }
+      groups.push([...childrenOf(child)]);
+      next++;
+      continue;
+    }
+    if (number !== null) listStarted = true;
+    groups.at(-1)!.push(child);
+  }
+  return groups;
 }
 
 function toBlocks(parts: XmlNode[], anchor?: string, byJudge = false): Block[] {
   const num = parts.find(part => tagOf(part) === 'num');
   const label = num ? oneLine(inlineText(num)) : '';
-  // "12." and "[12]" number a paragraph. "(1)" and "(a)" number a list item or heading.
-  const number = /^\[?(\d+(?:\.\d+)*[A-Z]{0,2})[\].:]*$/i.exec(label)?.[1] ?? null;
+  const number = readNumber(label);
   const content = renderBlocks(parts.filter(part => part !== num));
   if (!content && !number) return [];
 
   let kind: Block['kind'] = 'body';
-  if (byJudge || JUDGE_HEADING.test(content)) kind = 'judge';
-  else if (parts.some(part => tagOf(part) === 'heading') || looksLikeHeading(content)) kind = 'heading';
-  return [{ text: label && !number ? `${label} ${content}` : content, number, anchor: anchor ?? null, kind }];
+  if (byJudge) kind = 'judge';
+  else if (parts.some(isMarkedAsHeading)) kind = 'heading';
+  else if (looksLikeHeading(content)) kind = 'line';
+  return [makeBlock(label && !number ? `${label} ${content}` : content, { number, anchor: anchor ?? null, kind })];
 }
-
-const JUDGE_HEADING =
-  /^(the )?(rt\.? hon\.? )?(lord|lady|sir|dame|mr|mrs|ms|miss|his honour|her honour|judge|master)( (chief |senior )?(justice|judge|president))? [\w’'-]+( [\w’'-]+)?( \([^)]*\))?:$|^(lord|lady|mr|mrs|ms|miss) justice [\w’'-]+$/i;
 
 function looksLikeHeading(text: string): boolean {
   return text.length <= 150 && !text.includes('\n') && !/[.;:,”"]$/.test(text);
+}
+
+/** Whether the source itself presents this as a heading: by its element or class, or in bold, underlined or capital letters. */
+function isMarkedAsHeading(node: XmlNode): boolean {
+  if (tagOf(node) === 'heading') return true;
+  const text = renderBlocks([node]);
+  if (!looksLikeHeading(text) || !/\p{L}/u.test(text)) return false;
+  const emphasised = (item: XmlNode): boolean => {
+    if (tagOf(item) === '#text') return !String(item['#text']).trim();
+    if (/font-weight:\s*bold|text-decoration-line:\s*underline/.test(attr(item, 'style') ?? '') || /head/i.test(attr(item, 'class') ?? '')) return true;
+    return childrenOf(item).every(emphasised);
+  };
+  return text === text.toUpperCase() || emphasised(node);
 }
 
 /**
@@ -144,7 +241,7 @@ function looksLikeHeading(text: string): boolean {
  *
  * Judgments often number both, so "2." can be a heading that follows paragraph 7.
  * The paragraphs are the longest run of increasing numbers, preferring blocks that
- * do not look like headings when two share a number. Anything in that run is a
+ * read like prose when two share a number. Anything in that run is a
  * paragraph however short it is.
  */
 function classifyNumberedHeadings(blocks: Block[]): void {
@@ -160,7 +257,7 @@ function classifyNumberedHeadings(blocks: Block[]): void {
     }
     previous[i] = best;
     // Length of the run decides. How many of its blocks read like prose breaks ties.
-    score[i] = (score[best] ?? 0) + 10_000 + (block.kind === 'body' ? 1 : 0);
+    score[i] = (score[best] ?? 0) + 10_000 + (block.kind === 'body' ? 2 : block.kind === 'line' ? 1 : 0);
     if (end === -1 || score[i]! >= score[end]!) end = i;
   });
   const paragraphs = new Set<Block>();
@@ -171,7 +268,7 @@ function classifyNumberedHeadings(blocks: Block[]): void {
   // an annex. Treat each run of them as headings if most of it reads that way.
   let run: Block[] = [];
   const closeRun = () => {
-    if (run.filter(block => block.kind === 'heading').length * 2 > run.length) {
+    if (run.filter(block => block.kind !== 'body').length * 2 > run.length) {
       for (const block of run) block.kind = 'heading';
     }
     run = [];
@@ -201,6 +298,13 @@ export function compareNumbers(a: string, b: string): number {
 
 // ---- Text rendering ----
 
+// Private-use characters mark footnotes until the text is finished, so that they can
+// be taken out again however many brackets they contain.
+const NOTE_START = '\uE000';
+const NOTE_END = '\uE001';
+const showNotes = (text: string) => text.replaceAll(NOTE_START, ' [footnote ').replaceAll(NOTE_END, '] ').replace(/ {2,}/g, ' ').replace(/ +$/gm, '');
+const stripNotes = (text: string) => text.replace(/\uE000[^\uE001]*\uE001/g, '');
+
 /** Text of a run of inline nodes, in document order. */
 function inlineText(node: XmlNode): string {
   const tag = tagOf(node);
@@ -208,7 +312,7 @@ function inlineText(node: XmlNode): string {
   if (tag === 'marker' || tag === 'br') return ' ';
   if (tag === 'img') return ' [image] ';
   if (tag === 'authorialNote') {
-    return ` [footnote ${attr(node, 'marker') ?? ''}: ${oneLine(renderBlocks(childrenOf(node)))}] `;
+    return `${NOTE_START}${attr(node, 'marker') ?? ''}: ${oneLine(renderBlocks(childrenOf(node)))}${NOTE_END}`;
   }
   const text = childrenOf(node).map(inlineText).join('');
   // Keep 10² from reading as 102.

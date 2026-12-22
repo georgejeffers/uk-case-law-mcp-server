@@ -75,7 +75,8 @@ function createServer(): McpServer {
       'the UK Supreme Court and the Privy Council. Use it to find cases by subject, party, judge, court or year. ' +
       'If you already have a neutral citation, call uklaw_get_case instead.\n\n' +
       'Results are in date order, not ranked by relevance, and contain no extracts. Read a judgment with uklaw_get_case before saying what it decided.\n\n' +
-      'Most coverage starts between 2001 and 2003 and has gaps, so no result does not mean no case exists. ' +
+      'Coverage starts in a different year for each court (for example Court of Appeal 2001, most of the High Court 2003, Supreme Court 2009, ' +
+      'Family Court 2014, Crown Court 2020, Employment Appeal Tribunal 2021) and has gaps, so no result does not mean no case exists. ' +
       'It does not hold House of Lords judgments, legislation, Scottish or Northern Irish court judgments, or European and foreign cases.',
     inputSchema: searchInput,
     outputSchema: searchOutput,
@@ -113,7 +114,7 @@ function createServer(): McpServer {
       'Read one judgment or tribunal decision from Find Case Law, with the paragraph numbers printed in the judgment. ' +
       'Use it to check what a case decided, or to quote or cite a paragraph, once you have a neutral citation or a uri from uklaw_search.\n\n' +
       'Cite a paragraph only by a number shown as [n]. Quoted passages can contain numbers of their own, which belong to the quoted source. ' +
-      'Where judges gave separate judgments, the headings show who wrote each part, including dissents.\n\n' +
+      'Where the document makes clear which judge wrote a passage, the output says so. Otherwise do not assume.\n\n' +
       'Long judgments come in parts of about 32,000 characters. To save reading, use contains to find a passage or paragraphs to read a range.',
     inputSchema: getCaseInput,
     annotations,
@@ -121,7 +122,7 @@ function createServer(): McpServer {
     const judgment = await getJudgment(citation);
     if (!judgment) {
       throw new Error(
-        `Find Case Law does not hold "${citation}". The case may still exist: coverage starts around 2001 to 2003 and has gaps. ` +
+        `Find Case Law does not hold "${citation}". The case may still exist: coverage starts in a different year for each court and has gaps. ` +
         'Check the citation, or use uklaw_search with a party name.'
       );
     }

@@ -122,13 +122,32 @@ Paragraph numbers are how judgments are cited, so the server takes them only fro
 - `[23]` in the output is paragraph 23 as printed. Headings, quotations and other unnumbered text never get a number.
 - Numbers inside quoted legislation or quoted judgments stay part of the quotation, usually marked with `>`.
 - Some documents use a number twice, for example in an order and again in the reasons. The server returns both, warns you, and gives each its own link.
-- Where judges wrote separately, the output shows whose judgment a paragraph is in. This depends on headings in the source, so check who is speaking before you quote a multi-judge decision.
+- Where judges wrote separately, the output names the judge only when the heading matches the document's own list of judges. Otherwise it leaves the judge out or says it is not clear.
+- Annexes and schedules come after the judgment under their own headings. Their numbers are not paragraphs of the judgment.
 
 Always check a quotation against the linked judgment before you rely on it.
 
 ## Coverage and limits
 
-- Most courts start between 2001 and 2003. The Supreme Court starts in 2009 and the Employment Appeal Tribunal in 2021. A few closed tribunals go back further. The National Archives lists the [dates and number of documents for each court](https://caselaw.nationalarchives.gov.uk/courts-and-tribunals).
+- Each court starts in a different year. These are the earliest years the National Archives [listed](https://caselaw.nationalarchives.gov.uk/courts-and-tribunals) on 22 December 2026:
+
+  | From | Courts and tribunals |
+  | --- | --- |
+  | 2001 | Court of Appeal (Civil) |
+  | 2003 | Court of Appeal (Criminal), most of the High Court, Special Immigration Appeals Commission |
+  | 2007 | Upper Tribunal (Immigration and Asylum) |
+  | 2009 | Supreme Court, Privy Council, Court of Protection, First-tier Tribunal (Tax, General Regulatory) |
+  | 2010 | First-tier Tribunal (Immigration and Asylum) |
+  | 2011 | Upper Tribunal (Administrative Appeals) |
+  | 2013 | Intellectual Property Enterprise Court |
+  | 2014 | Family Court, Upper Tribunal (Lands) |
+  | 2016 | Upper Tribunal (Tax and Chancery) |
+  | 2019 | County Court |
+  | 2020 | Crown Court |
+  | 2021 | Employment Appeal Tribunal |
+  | 2024 | First-tier Tribunal (Land Registration) |
+
+  Care Standards decisions go back to 1985, and some closed tribunals to 1989.
 - Coverage has gaps. If a search finds nothing, the case may still exist.
 - It does not hold House of Lords judgments, legislation, Scottish or Northern Irish court judgments, or judgments of European courts.
 - Results are in date order. The service does not rank by relevance or return extracts, so the assistant has to open a judgment to see what it says.
@@ -140,9 +159,9 @@ Always check a quotation against the linked judgment before you rely on it.
 
 **The judgments** are available under the [Open Justice Licence](https://caselaw.nationalarchives.gov.uk/open-justice-licence). It lets you copy, quote and publish them, including commercially, if you meet its conditions. Those include acknowledging the source, using the current version, and not misrepresenting it.
 
-The licence **does not cover computational analysis**. The National Archives describes this as using automated methods to process large numbers of judgments, and its examples include text mining, bulk extraction, training AI, and building services or products using AI or large language models. That needs a [separate licence](https://caselaw.nationalarchives.gov.uk/when-you-need-permission), which is free to apply for. Its examples of what does not need one include reading individual judgments, downloading them one at a time as you need them, and using the search function.
+The licence **does not cover computational analysis**, which needs a separate licence. That licence is free, but you have to apply. The National Archives [lists examples](https://caselaw.nationalarchives.gov.uk/when-you-need-permission) that need one, and they include "building services or products using AI or large language models (LLMs)", text mining and bulk extraction. Its examples that do not need one include reading individual judgments, downloading them one at a time as you need them, and using the search function.
 
-This server looks up judgments one at a time as you ask for them. It is not meant for bulk collection. If you plan to build a product on it, or are not sure which side of the line you are on, ask caselawlicence@nationalarchives.gov.uk. This is a summary, not legal advice.
+This server looks up judgments one at a time as you ask for them. It is not meant for bulk collection. If you plan to use it in an AI product or service, you may need that licence. If you are not sure, ask caselawlicence@nationalarchives.gov.uk. This is a summary, not legal advice.
 
 **This software** is under the [PolyForm Noncommercial License 1.0.0](LICENSE). You can use it for non-commercial purposes. Commercial use needs a separate licence from the author.
 

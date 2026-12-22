@@ -31,6 +31,12 @@ export function parseNeutralCitation(text: string): NeutralCitation | null {
   };
 }
 
+/** "ewhc/2023/123" names a court whose paths always include a division. */
+function parsePathWithoutDivision(text: string): NeutralCitation | null {
+  const [, court, year, number] = /^(ewca|ewhc|ukut|ukftt)\/(\d{4})\/(\d+)$/i.exec(text) ?? [];
+  return court ? { court: court.toLowerCase(), year: year!, division: null, number: number! } : null;
+}
+
 export function citationToPath({ court, division, year, number }: NeutralCitation): string {
   return [court, division, year, number].filter(Boolean).join('/');
 }
@@ -43,7 +49,14 @@ export function parseCaseReference(input: string): CaseReference {
     .replace(/\/data\.(xml|pdf)$/i, '')
     .replace(/^\/+|\/+$/g, '');
 
-  const citation = parseNeutralCitation(text);
+  const citation = parseNeutralCitation(text) ?? parsePathWithoutDivision(text);
+  if (citation?.court === 'ewca' && !citation.division) {
+    const { year, number } = citation;
+    throw new Error(
+      `"${input}" does not say which division of the Court of Appeal. "[${year}] EWCA Civ ${number}" (civil) and ` +
+      `"[${year}] EWCA Crim ${number}" (criminal) are different cases, so give one of those.`
+    );
+  }
   if (citation) return { kind: 'citation', citation };
 
   const uuid = /^(?:id\/)?(d-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/i.exec(text)?.[1];

@@ -10,6 +10,7 @@ If you quoted a paragraph number, a passage or a filtered search from version 1,
 - **Text was scrambled or missing.** Case names and other text in italics or links were moved or dropped. Curly quotes came out as codes such as `&#8220;`.
 - **`court` and `legal_area` did nothing.** They are now sent to Find Case Law. Areas and courts that had no effect, such as `crown_court` and `criminal`, now work.
 - **Year filters lost results.** They were applied after fetching one page. The service now applies them. Years after 2025 are accepted (thanks to Tasos Marios Savvides).
+- Annexes and schedules were left out without saying so.
 - Reading some judgments failed with `text.trim is not a function`.
 - Search results did not show neutral citations.
 - The court was shown as "Unknown Court" (first fixed by Tasos Marios Savvides).
@@ -21,7 +22,7 @@ If you quoted a paragraph number, a passage or a filtered search from version 1,
 
 - `uklaw_search`: `party`, `judge` and `sort`, more courts, and structured results. Decisions held only as a PDF are now listed and marked.
 - `uklaw_get_case`: `contains` finds wording in a judgment, and `offset` continues a long one. `paragraphs` accepts a single number.
-- Output shows which judge wrote a paragraph, and warns when a document uses a number twice.
+- Output names the judge who wrote a paragraph when the document makes that clear, and warns when a document uses a number twice.
 - Support for MCP protocol version 2026-07-28 as well as the 2025 versions.
 
 ### Changed

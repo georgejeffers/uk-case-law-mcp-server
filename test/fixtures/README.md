@@ -11,3 +11,6 @@ Contains information licensed under the [Open Justice - Licence v2.0](https://ca
 | `ewca-civ-2007-588.xml` | <https://caselaw.nationalarchives.gov.uk/ewca/civ/2007/588> |
 | `siac-pdf-only.xml` | <https://caselaw.nationalarchives.gov.uk/tna.9cvw7s87> |
 | `search.xml`, `search-pdf-only.xml` | Atom feeds from `/atom.xml` |
+| `ewca-civ-2019-1599.xml` | <https://caselaw.nationalarchives.gov.uk/ewca/civ/2019/1599> |
+| `ewhc-kb-2025-3005.xml` | <https://caselaw.nationalarchives.gov.uk/ewhc/kb/2025/3005> |
+| `ewca-civ-2018-2748.xml` | <https://caselaw.nationalarchives.gov.uk/ewca/civ/2018/2748> |

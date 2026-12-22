@@ -1,0 +1,188 @@
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:uk="https://caselaw.nationalarchives.gov.uk/akn">
+  <judgment name="judgment">
+    <meta>
+      <identification source="#tna">
+	<FRBRWork>
+	  <FRBRthis value="https://caselaw.nationalarchives.gov.uk/id/ewca/civ/2018/2748"/>
+	  <FRBRuri value="https://caselaw.nationalarchives.gov.uk/id/ewca/civ/2018/2748"/>
+	  <FRBRdate date="2018-12-19" name="judgment"/>
+	  <FRBRauthor href="#ewca-civil"/>
+	  <FRBRcountry value="GB-UKM"/>
+	  <FRBRnumber value="2748"/>
+	  <FRBRname value="Uber B.V. (&quot;UBV&quot;) &amp; Ors v Aslam &amp; Ors"/>
+	</FRBRWork>
+	<FRBRExpression>
+	  <FRBRthis value="https://caselaw.nationalarchives.gov.uk/ewca/civ/2018/2748"/>
+	  <FRBRuri value="https://caselaw.nationalarchives.gov.uk/ewca/civ/2018/2748"/>
+	  <FRBRdate date="2018-12-19" name="judgment"/>
+	  <FRBRauthor href="#ewca-civil"/>
+	  <FRBRlanguage language="eng"/>
+	</FRBRExpression>
+	<FRBRManifestation>
+	  <FRBRthis value="https://caselaw.nationalarchives.gov.uk/ewca/civ/2018/2748/data.xml"/>
+	  <FRBRuri value="https://caselaw.nationalarchives.gov.uk/ewca/civ/2018/2748/data.xml"/>
+	  <FRBRdate date="2024-11-07T20:03:21" name="transform"/>
+	  <FRBRdate date="2024-11-30T17:52:56" name="tna-enriched"/>
+	  <FRBRauthor href="#tna"/>
+	  <FRBRformat value="application/xml"/>
+	</FRBRManifestation>
+      </identification>
+      <lifecycle source="#">
+	<eventRef date="2018-12-19" refersTo="#judgment" source="#"/>
+      </lifecycle>
+      <references source="#tna">
+	<TLCOrganization eId="ewca-civil" href="https://www.gov.uk/courts-tribunals/court-of-appeal-civil-division" shortForm="Court of Appeal Criminal Division" showAs="The Court of Appeal of England and Wales (Civil Division)"/>
+	<TLCOrganization eId="tna" href="https://www.nationalarchives.gov.uk/" showAs="The National Archives"/>
+	<TLCEvent eId="judgment" href="#" showAs="judgment"/>
+	<TLCPerson eId="uber-bv-ubv" href="" showAs="UBER B.V. (&#8220;UBV&#8221;)"/>
+	<TLCPerson eId="uber-london-limited-ull-2-uber-britannia-limited" href="" showAs="UBER LONDON LIMITED (&#8220;ULL&#8221;) (2) UBER BRITANNIA LIMITED"/>
+	<TLCPerson eId="yaseen-aslam" href="" showAs="Yaseen ASLAM"/>
+	<TLCPerson eId="james-farrar" href="" showAs="James FARRAR"/>
+	<TLCPerson eId="robert-dawson-&amp;-others" href="" showAs="Robert DAWSON &amp; others"/>
+	<TLCRole eId="appellant" href="" showAs="Appellant"/>
+	<TLCRole eId="respondent" href="" showAs="Respondent"/>
+      </references>
+      <proprietary source="#">
+	<uk:court>EWCA-Civil</uk:court>
+	<uk:year>2018</uk:year>
+	<uk:number>2748</uk:number>
+	<uk:cite>[2018] EWCA Civ 2748</uk:cite>
+	<uk:parser>0.26.10</uk:parser>
+	<uk:hash>a278fcc801c9cb76bd269ac76a5da584459f77e6009431a66d44d32a04681fc1</uk:hash>
+	<uk:tna-enrichment-engine>6.0.2</uk:tna-enrichment-engine>
+      </proprietary>
+      
+    </meta>
+    <header>
+      <p><img src="image1.jpg"/></p>
+      <p class="Heading1">Neutral Citation Number: <neutralCitation>[2018] EWCA Civ 2748</neutralCitation><span/>Case No: A2/2017/3467</p>
+      <p><courtType refersTo="#ewca-civil" style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">IN THE COURT OF APPEAL (CIVIL DIVISION)</courtType></p>
+      <p><span style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">ON APPEAL FROM THE EMPLOYMENT APPEAL TRIBUNAL</span></p>
+      <p><span style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">HHJ Eady QC</span></p>
+      <p><span style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">UKEAT/0056/17/DA</span></p>
+      <p><span style="text-decoration-line:underline;text-decoration-style:solid">Royal Courts of Justice</span><span/><span style="text-decoration-line:underline;text-decoration-style:solid">Strand, London, WC2A 2LL</span></p>
+      <p class="Heading1">Date: <docDate date="2018-12-19" refersTo="#judgment">19/12/2018</docDate></p>
+      <table class="TableGrid" uk:widths="5.11in 1.15in">
+	<tr>
+	  <td>
+	    <p><span style="font-weight:bold">Before : </span></p>
+	    <p><span/></p>
+	    <p><span style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">THE MASTER OF THE ROLLS</span><span style="font-weight:bold"/></p>
+	    <p><span style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">LORD JUSTICE UNDERHILL VP</span><span style="font-weight:bold"/></p>
+	    <p>and<span style="font-weight:bold"/></p>
+	    <p><span style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">LORD JUSTICE BEAN</span><span style="font-weight:bold"/></p>
+	    <p>- - - - - - - - - - - - - - - - - - - - - </p>
+	    <p><span style="font-weight:bold">Between : </span></p>
+	    <p><span style="font-weight:bold"/></p>
+	  </td>
+	  <td>
+	    <p/>
+	  </td>
+	</tr>
+	<tr>
+	  <td>
+	    <p><marker name="tab"/><span style="font-weight:bold"/><marker name="tab"/><party as="#appellant" refersTo="#uber-bv-ubv" style="font-weight:bold">UBER B.V. (&#8220;UBV&#8221;) (1) </party></p>
+	    <p><party as="#appellant" refersTo="#uber-london-limited-ull-2-uber-britannia-limited" style="font-weight:bold">UBER LONDON LIMITED (&#8220;ULL&#8221;) (2) UBER BRITANNIA LIMITED (3) </party></p>
+	  </td>
+	  <td>
+	    <p><role refersTo="#appellant"><span style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">Appellants</span><span style="font-weight:bold"/></role></p>
+	  </td>
+	</tr>
+	<tr>
+	  <td>
+	    <p><marker name="tab"/><span style="font-weight:bold"/><marker name="tab"/><span style="font-weight:bold">- and - </span></p>
+	  </td>
+	  <td>
+	    <p><span style="font-weight:bold"/></p>
+	  </td>
+	</tr>
+	<tr>
+	  <td>
+	    <p><marker name="tab"/><span style="font-weight:bold"/><marker name="tab"/><party as="#respondent" refersTo="#yaseen-aslam" style="font-weight:bold">Yaseen ASLAM (1) </party></p>
+	    <p><party as="#respondent" refersTo="#james-farrar" style="font-weight:bold">James FARRAR (2) </party></p>
+	    <p><party as="#respondent" refersTo="#robert-dawson-&amp;-others" style="font-weight:bold">Robert DAWSON &amp; others (3) </party></p>
+	  </td>
+	  <td>
+	    <p><role refersTo="#respondent"><span style="font-weight:bold;text-decoration-line:underline;text-decoration-style:solid">Respondents</span><span style="font-weight:bold"/></role></p>
+	  </td>
+	</tr>
+      </table>
+      <blockContainer>
+	<num>-</num>
+	<p>- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - </p>
+      </blockContainer>
+      <p><span style="font-weight:bold">Dinah Rose QC </span>and<span style="font-weight:bold"> Fraser Campbell</span> (instructed by <span style="font-weight:bold">DLP Piper UK LLP</span>) for the <span style="font-weight:bold">Appellants</span><span/><span style="font-weight:bold">Jason Galbraith-Marten QC </span>and<span style="font-weight:bold"> Sheryn Omeri </span>(instructed by<span style="font-weight:bold"> Bates Wells and Braithwaite LLP</span>) for the <span style="font-weight:bold">First</span> and<span style="font-weight:bold"> Second Respondents. </span></p>
+      <p><span style="font-weight:bold">Thomas Linden QC</span> (instructed by <span style="font-weight:bold">Leigh Day</span>) for the <span style="font-weight:bold">Third Respondents</span></p>
+      <p>Hearing dates : 30-31 October 2018 </p>
+      <blockContainer>
+	<num>-</num>
+	<p>- - - - - - - - - - - - - - - - - - - - </p>
+      </blockContainer>
+      <p class="Heading1"><span style="font-weight:bold;text-decoration-line:none;font-size:18pt">Approved Judgment </span></p>
+    </header>
+    <judgmentBody><decision>
+<paragraph eId="para_129">
+	  <num>129.</num>
+	  <intro>
+	    <p>Buxton LJ, at para. 23 of his concurring judgment (p. 735 C-D), explicitly rejected the argument of the driver&#8217;s counsel that he was an employee &#8220;because [he] had obligations to the passengers to whom he might be directed by [the operator] to execute work in respect of them [i.e. by driving them]&#8221;.  Counsel had described those obligations as &#8220;a collateral contract&#8221;, and Buxton LJ turned that description against him, pointing out </p>
+	  </intro>
+	  <subparagraph>
+	    <content>
+	      <p>that the driving was indeed collateral to the contract with the operator, which he had previously characterised, at para. 21, as being simply &#8220;to pay &#163;75 weekly fee for access to [the operator&#8217;s] computer system&#8221; (p. 734 G-H).  In short, the driver drove the passenger under a contract with him or her and not pursuant to any obligation to the operator.  The judgment of Maurice Kay LJ, with whom Sir Martin Nourse agreed, does not explicitly adopt that analysis and on one reading focuses only on the fact that the driver was under no obligation to accept jobs; but it is not necessary to my reasoning to identify the majority ratio.  (I would add that the Court expressed some concern at the conclusion that it felt obliged to reach: see per Maurice Kay LJ at para. 17 of his judgment and Buxton LJ at para. 24.) </p>
+	    </content>
+	  </subparagraph>
+	</paragraph>
+<paragraph eId="para_130">
+	  <num>130.</num>
+	  <content>
+	    <p>The question whether minicab drivers contract directly with their passengers has also been considered in a series of first instance decisions of the High Court and the VAT and First-tier Tribunals in the context of whether the services supplied by private hire operators are subject to VAT.  That depends on whether the services in question are in law provided by the drivers as principals, with the operator acting as a booking agent &#8211; what was referred to before us as &#8220;the intermediary model&#8221; &#8211; or by the operator.  HMRC in its published guidance recognises that that question may have to be answered separately as regards cash and account customers.  In the cases to which we were referred there has been no dispute that the services provided to cash customers were provided by the drivers as principals: the issue has been about the services to account customers.  We were referred in counsel&#8217;s skeleton arguments to Carless v Customs and Excise Commissioners <ref href="#" uk:canonical="[1993] STC 632" uk:isNeutral="false" uk:origin="TNA" uk:type="case" uk:year="1993">[1993] STC 632</ref> (Hutchison J), Hussain v Customs and Excise Commissioners, VAT Tribunal case no. 19194 (1999), Argyle Park Taxis Ltd v </p>
+	  </content>
+	</paragraph>
+<level eId="lvl_33">
+	  <heading>Her Majesty&#8217;s Commissioners of Revenue and Customs, VAT Tribunal case no. 20277 </heading>
+	  <paragraph>
+	    <content>
+	      <p>(2007), Bath Taxis (UK) Ltd v Her Majesty&#8217;s Commissioners of Revenue and Customs, VAT Tribunal case no. 20974 (2009), Lafferty v Her Majesty&#8217;s Commissioners of Revenue and Customs <ref href="https://caselaw.nationalarchives.gov.uk/ukftt/tc/2014/358" uk:canonical="[2014] UKFTT 358 (TC)" uk:isNeutral="true" uk:origin="TNA" uk:type="case" uk:year="2014">[2014] UKFTT 358 (TC)</ref>, and Mahmood v Her Majesty&#8217;s Commissioners of Revenue and Customs <ref href="https://caselaw.nationalarchives.gov.uk/ukftt/tc/2016/622" uk:canonical="[2016] UKFTT 622 (TC)" uk:isNeutral="true" uk:origin="TNA" uk:type="case" uk:year="2016">[2016] UKFTT 622 (TC)</ref>; but in oral argument we were taken only to Bath Taxis and Mahmood.  It is unnecessary to examine these decisions individually.  What matters is that in each of them the tribunal carefully considers the details of the relationship between the driver and the operator and reaches a fact-specific decision about whether the drivers performed the account work as principals or as agents for the operator.  In most the decision was that they did so as agents, but in Mahmood the FTT reached the contrary conclusion.   </p>
+	    </content>
+	  </paragraph>
+	</level>
+<paragraph eId="para_131">
+	  <num>131.</num>
+	  <intro>
+	    <p>The legal position as appears from those authorities is summarised in HMRC&#8217;s VAT Notice 700/25 &#8211; How VAT Applies to Taxis and Private Hire Cars &#8211; as follows (para. </p>
+	  </intro>
+	  <subparagraph>
+	    <content>
+	      <p>3.4):</p>
+	      <block name="embeddedStructure"><embeddedStructure>
+		  <level>
+		    <content>
+		      <p>&#8220;Whether you&#8217;re acting as an agent depends on the terms of any written or oral contract between you and the drivers, and the actual working practices of your business. For further information on how to decide whether you&#8217;re acting as an agent or a principal see the section dealing with agents in VAT guide (Notice 700)<authorialNote class="footnote" marker="7">
+			  <p class="footnotedescription"> We were shown this Notice but the relevant parts are general in character and contain nothing relevant for our purposes.<span/></p>
+			</authorialNote>. Typically in acting as an agent for your drivers you&#8217;ll: </p>
+		    </content>
+		  </level>
+		  <paragraph>
+		    <num>&#8226;</num>
+		    <content>
+		      <p>relay bookings to the drivers (usually on a rota basis) for an agreed fee;  </p>
+		    </content>
+		  </paragraph>
+		  <paragraph>
+		    <num>&#8226;</num>
+		    <content>
+		      <p>collect fares on their behalf from account customers. </p>
+		    </content>
+		  </paragraph>
+		  <level>
+		    <content>
+		      <p>You could also provide them with other services such as the hire of cars or radios.&#8221; </p>
+		    </content>
+		  </level>
+		</embeddedStructure></block>
+	    </content>
+	  </subparagraph>
+	</paragraph>
+</decision></judgmentBody>
+</judgment>
+</akomaNtoso>
