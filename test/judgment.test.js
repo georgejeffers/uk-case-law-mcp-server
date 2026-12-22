@@ -158,7 +158,9 @@ test('a short line after a paragraph is returned with it', () => {
 });
 
 test('text the source splits off a paragraph as a heading is still returned with it', () => {
-  assert.match(read(uber, { paragraphs: '130' }), /Argyle Park Taxis Ltd v\n\n.*VAT Tribunal case no\. 20277\n\n\(2007\), Bath Taxis/);
+  assert.match(read(uber, { paragraphs: '130' }), /Argyle Park Taxis Ltd v\n\nHer Majesty’s Commissioners .*VAT Tribunal case no\. 20277\n\n\(2007\), Bath Taxis/);
+  const bold = judgmentOf(paragraph(1, 'The clause reads:') + heading('No assignment without consent') + paragraph(2, 'Second.'));
+  assert.equal(read(bold, { paragraphs: '1' }), '[1] The clause reads:\n\nNo assignment without consent');
 });
 
 test('missing paragraphs are reported even when the range runs past the end', () => {

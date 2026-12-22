@@ -83,6 +83,7 @@ export function parseJudgment(xml: string, path: string): Judgment {
   const front = sections.slice(0, bodyIndex).map(node => renderBlocks(childrenOf(node))).filter(Boolean).join('\n');
   const blocks = collectBlocks(childrenOf(body));
   classifyNumberedHeadings(blocks);
+  keepContinuations(blocks);
   if (front && blocks.length > 0) blocks.unshift(makeBlock(front, { kind: 'front' }));
   blocks.push(...sections.slice(bodyIndex + 1).flatMap(collectParts));
   attributeBlocks(blocks, readCoram(stripNotes(front), judges));
@@ -280,6 +281,19 @@ function classifyNumberedHeadings(blocks: Block[]): void {
     run.push(block);
   }
   closeRun();
+}
+
+/**
+ * A "heading" straight after text that stops mid-sentence or ends in a colon is the
+ * rest of that text, whatever the source calls it. A "line" is returned with both neighbours.
+ */
+function keepContinuations(blocks: Block[]): void {
+  blocks.forEach((block, i) => {
+    const before = blocks[i - 1];
+    if (block.kind === 'heading' && block.number === null && before?.kind === 'body' && /[\p{L}\p{N},:–-]$/u.test(stripNotes(before.text).trimEnd())) {
+      block.kind = 'line';
+    }
+  });
 }
 
 /** Orders paragraph numbers: 9 < 10 < 10.1 < 10A < 11. */
