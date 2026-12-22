@@ -111,16 +111,12 @@ interface SelectedBlock {
   judge: string | null;
 }
 
-function select(judgment: Judgment, { paragraphs, contains, includeMetadata }: ReadOptions): SelectedBlock[] {
+function select(judgment: Judgment, { paragraphs, contains }: ReadOptions): SelectedBlock[] {
   let judge: string | null = null;
   let selected: SelectedBlock[] = judgment.blocks.map(block => {
     if (block.kind === 'judge') judge = block.text;
     return { block, judge };
   });
-  if (paragraphs === undefined && contains === undefined) {
-    return selected.filter(({ block }) => includeMetadata || block.kind !== 'front');
-  }
-
   if (paragraphs !== undefined) selected = selectRange(selected, paragraphs, paragraphNumbers(judgment));
   if (contains !== undefined) {
     const wanted = normalise(contains);

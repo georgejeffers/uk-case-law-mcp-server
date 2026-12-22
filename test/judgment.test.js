@@ -113,6 +113,14 @@ test('long text is split into parts that join up without loss', () => {
   assert.equal(joined.replace(/\s+/g, ' ').trim(), `[1] Short. [2] ${long} [3] End.`);
 });
 
+test('an offset means the same place with or without metadata', () => {
+  const offset = read(uksc).indexOf('[2] Under the common law');
+  assert.ok(offset > 0);
+  for (const includeMetadata of [true, false]) {
+    assert.match(read(uksc, { offset, includeMetadata }), /"\)\n\[2\] Under the common law/);
+  }
+});
+
 test('a decision held only as a PDF says so and links to it', () => {
   const text = read(parseJudgment(fixture('siac-pdf-only'), 'tna.9cvw7s87'));
   assert.match(text, /only as a PDF/);

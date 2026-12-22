@@ -61,7 +61,7 @@ const getCaseInput = z.strictObject({
     'Return only the paragraphs that contain this exact wording. Ignores case. Use it to find a passage in a long judgment.'
   ),
   offset: z.number().int().min(0).default(0).describe('Where to continue. Use the value given at the end of an incomplete result.'),
-  include_metadata: z.boolean().default(true).describe('Include the title, court, date, judges, links and cover page.'),
+  include_metadata: z.boolean().default(true).describe('Include the title, court, date, judges and links.'),
 });
 
 function createServer(): McpServer {

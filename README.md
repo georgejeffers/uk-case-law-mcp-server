@@ -19,7 +19,7 @@ Add this to your MCP client's configuration. For Claude Desktop, that is `claude
   "mcpServers": {
     "uk-case-law": {
       "command": "npx",
-      "args": ["-y", "github:georgejeffers/uk-case-law-mcp-server"]
+      "args": ["-y", "--allow-git=root", "github:georgejeffers/uk-case-law-mcp-server"]
     }
   }
 }
@@ -28,10 +28,10 @@ Add this to your MCP client's configuration. For Claude Desktop, that is `claude
 For Claude Code:
 
 ```bash
-claude mcp add uk-case-law -- npx -y github:georgejeffers/uk-case-law-mcp-server
+claude mcp add uk-case-law -- npx -y --allow-git=root github:georgejeffers/uk-case-law-mcp-server
 ```
 
-The first start downloads and builds the server, so it can take a minute. The package is not on npm, so `npx uk-case-law-mcp-server` without `github:` does not work.
+The first start downloads and builds the server, so it can take a minute. npm 12 blocks packages from GitHub unless you pass `--allow-git=root`; earlier versions ignore it. The package is not on npm, so `npx uk-case-law-mcp-server` without `github:` does not work.
 
 ### Or clone and build it
 
@@ -150,7 +150,7 @@ This server looks up judgments one at a time as you ask for them. It is not mean
 
 **The server doesn't appear in my client.** Run `node --version` and check it is 22 or later. Desktop apps sometimes can't find `npx` or `node`: use the full path that `which npx` prints. Restart the client after changing its configuration.
 
-**The first start times out.** Run `npx -y github:georgejeffers/uk-case-law-mcp-server` once in a terminal. When it prints `UK Case Law MCP server running on stdio`, press Ctrl+C and restart your client.
+**The first start times out.** Run `npx -y --allow-git=root github:georgejeffers/uk-case-law-mcp-server` once in a terminal. When it prints `UK Case Law MCP server running on stdio`, press Ctrl+C and restart your client.
 
 **A citation is not found.** Check it on [Find Case Law](https://caselaw.nationalarchives.gov.uk/). References such as `[1990] 2 AC 605` are law report citations, not neutral citations, so search by party name instead.
 
